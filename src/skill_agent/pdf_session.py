@@ -190,20 +190,24 @@ class ShellTool:
         command = arguments["command"]
         if os.name == "nt":
             command = "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; " + command
+        environment = command_environment(self.session.python_executable)
+        if self.session.stable_shell_metadata and os.name != "nt":
+            # GNU ls uses this literal in place of variable file timestamps.
+            environment.update(TIME_STYLE="+[file time]", TZ="UTC")
         try:
             code, text = await process(
-                *shell, command, cwd=self.session.directory,
-                env=command_environment(self.session.python_executable),
+                *shell, command, cwd=self.session.directory, env=environment,
                 timeout=self.session.command_timeout, limit=self.session.output_limit)
         except OutputLimitError as exc:
             # Decision H1: the worker sees the start and can retry with a narrower command,
             # instead of the whole attempt ending on one oversized output.
             limit = self.session.observation_chars or self.session.output_limit
-            start = exc.partial.decode("utf-8", errors="replace")[:limit]
+            start = self.session.shell_observation(exc.partial.decode("utf-8", errors="replace"))[:limit]
             return {"exit_code": None, "output": start + (
                 f"\n\n[Command stopped: it printed more than {self.session.output_limit:,} bytes. Only the "
                 f"start is shown. Save long output to a file and read parts of it with head, tail or grep.]")}
-        return {"exit_code": code, "output": cut_output(text, self.session.observation_chars)}
+        return {"exit_code": code, "output": cut_output(self.session.shell_observation(text),
+                                                       self.session.observation_chars)}
 
 
 class VenvPDFSession:
@@ -214,7 +218,9 @@ class VenvPDFSession:
     collect_on_failure = True
 
     def __init__(self, *, pdf, schema, task, python_executable=None,
-                 command_timeout=60, output_limit=128_000, observation_chars=OBSERVATION_CHARS):
+                 command_timeout=60, output_limit=128_000, observation_chars=OBSERVATION_CHARS,
+                 stable_shell_metadata=False):
+        self.stable_shell_metadata = stable_shell_metadata
         self.pdf, self.schema = Path(pdf), schema
         self.python_executable = python_path(python_executable)
         self.command_timeout, self.output_limit = command_timeout, output_limit
@@ -255,6 +261,12 @@ class VenvPDFSession:
                 shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__"))
             else:
                 shutil.copyfile(source, target)
+
+    def shell_observation(self, text):
+        if self.stable_shell_metadata:
+            # The path still resolves from this tool's fixed working directory.
+            return text.replace(str(self.directory), ".")
+        return text
 
     async def collect(self):
         if self.directory is None:

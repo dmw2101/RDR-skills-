@@ -395,8 +395,8 @@ class IncrementalLearner:
         Every rejection gets one inspector retry with feedback (decision I4): the engine's (the
         conditions are not true for the failing case, or match a protected stored case) or the
         checker's (a re-run document still fails). In "rerun" mode (decision C1) a rule may change
-        stored successes; the checker re-runs them, and once the rule is kept their stored cases
-        are swapped for their passing re-run's (C3).
+        stored successes. When prior-success checks are enabled, the checker re-runs those tasks
+        and refreshes stored cases with passing reruns after accepting the rule (C3).
         """
         ledger_path = directory / "ledger.json"
         ledger = read_json(ledger_path) if ledger_path.exists() else []
@@ -448,16 +448,21 @@ class IncrementalLearner:
                         if selection_path.exists():
                             selection = read_json(selection_path)
                         else:
-                            try:
-                                impacted = await affected_tasks(passing_traces, SkillWorkspace(current),
-                                                                workspace, self.judge, set(fixed))
-                            except JudgeError as exc:
-                                raise Interrupted(f"candidate impact check interrupted: {exc}") from exc
+                            check_prior_successes = self.validation.get("check_prior_successes", True)
+                            impacted = []
+                            if check_prior_successes:
+                                try:
+                                    impacted = await affected_tasks(passing_traces, SkillWorkspace(current),
+                                                                    workspace, self.judge, set(fixed))
+                                except JudgeError as exc:
+                                    raise Interrupted(f"candidate impact check interrupted: {exc}") from exc
                             # Stored successes the rule now fires on (allowed in "rerun" mode).
                             changed = [task_id for task_id in dict.fromkeys(
                                 source.split("|")[0] for context in result.changed
                                 for source in origins.get(context, [])) if task_id not in fixed]
-                            if self.changed_successes == "rerun":
+                            if not check_prior_successes:
+                                protected = []
+                            elif self.changed_successes == "rerun":
                                 # Only tasks whose guidance changes; unchanged ones would see identical advice.
                                 protected = [task_id for task_id in dict.fromkeys(changed + impacted)
                                              if task_id not in fixed]
@@ -465,7 +470,8 @@ class IncrementalLearner:
                                 protected = impacted or self._protected(workspace, result.parent_id, set(fixed),
                                                                         origins)
                             selection = {"fixed": fixed, "protected": protected, "impact_based": bool(impacted),
-                                         "changed_documents": changed, "mode": self.changed_successes}
+                                         "changed_documents": changed, "mode": self.changed_successes,
+                                         "check_prior_successes": check_prior_successes}
                             selection_path.parent.mkdir(parents=True, exist_ok=True)
                             write_json(selection_path, selection)
                         protected = selection["protected"]

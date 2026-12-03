@@ -139,7 +139,7 @@ def git_revision():
 def dependency_versions():
     versions = {}
     for name in ("datasets", "huggingface-hub", "numpy", "scipy", "rapidfuzz",
-                 "transformers", "torch", "torchvision", "tokenizers"):
+                 "openpyxl", "pandas", "transformers", "torch", "torchvision", "tokenizers"):
         try:
             versions[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
@@ -291,7 +291,12 @@ async def run_experiment(config, *, resume=False):
                     if replicate and getattr(model, "seed", None) is not None:
                         # Decision S1: with one fixed seed, repeats of a document would be near-copies.
                         model.seed += replicate
-                    session = await adapter.open_session(task)
+                    artifact_path = artifact_relpath = None
+                    if hasattr(adapter, "artifact_path"):
+                        artifact_path, artifact_relpath = adapter.artifact_path(
+                            root, task, condition, replicate)
+                    session = await adapter.open_session(
+                        task, artifact_path=artifact_path, artifact_relpath=artifact_relpath)
                     if files and condition != "none":
                         if not hasattr(session, "add_files"):
                             raise ValueError("this benchmark's sessions cannot receive skill files")

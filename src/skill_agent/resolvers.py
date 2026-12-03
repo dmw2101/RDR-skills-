@@ -1,9 +1,11 @@
 """Replaceable sources of Markdown, independent of any tree implementation."""
 
 import asyncio
+from pathlib import Path
 
 from .contracts import ResolveSkillRequest, ResolvedSkill, source_fingerprint
 from .http import json_request
+from .storage import read_json
 
 
 class HttpSkillResolver:
@@ -33,3 +35,10 @@ class StaticSkillResolver:
             source_fingerprint(self.markdown), "static-v1",
             {"condition": "none" if self.empty else "full"},
         )
+
+
+def static_skill_from_files(skill_id, receipt, markdown_path):
+    """Load a preloaded skill whose receipt is minted when its build finishes."""
+    snapshot = read_json(receipt)
+    markdown = Path(markdown_path).read_bytes().decode("utf-8")
+    return StaticSkillResolver(skill_id, snapshot["artifact_id"], markdown)

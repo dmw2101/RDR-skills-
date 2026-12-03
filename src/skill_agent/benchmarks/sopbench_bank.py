@@ -160,7 +160,8 @@ class SOPBenchBankAdapter:
         from ..bank_selection import BankRollingSkillPolicy
         return BankRollingSkillPolicy()
 
-    async def open_session(self, public_task):
+    async def open_session(self, public_task, *, artifact_path=None, artifact_relpath=None,
+                           observation_chars=6000):
         if public_task["id"] not in self.selected:
             raise ValueError("task is not in the selected Bank subset")
         task = copy.deepcopy(self.selected[public_task["id"]])

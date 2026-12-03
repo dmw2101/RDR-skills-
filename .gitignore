@@ -11,6 +11,7 @@ __pycache__/
 # Paper folders: raw downloads and Anthropic-licensed skills stay local
 /papers/*/local-data/
 /papers/*/skills/licensed/
+/skills/spreadsheetbench_xlsx_base/
 
 # Presentations stay local
 /presentations/

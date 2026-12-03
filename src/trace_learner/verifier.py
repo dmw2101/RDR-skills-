@@ -186,7 +186,8 @@ class VerifierSession:
                   {}, [], self._compare),
             _Tool("inspect_shell", "Run a shell command in a fresh copy of the task's original inputs.",
                   {"command": {"type": "string"}}, ["command"], self._shell),
-            _Tool("rescore", "Officially score a corrected prediction that your diagnosis implies.",
+            _Tool("rescore", "Officially score a corrected prediction that your diagnosis implies."
+                  + getattr(self.hooks, "rescore_description", ""),
                   {"prediction": object_schema}, ["prediction"], self._rescore),
             _Tool("submit_diagnosis", "Submit the final diagnosis (once).",
                   {"diagnosis": {**object_schema, "description": json.dumps(

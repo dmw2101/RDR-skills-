@@ -217,10 +217,11 @@ def prepare_varex(destination, *, dev_limit=None, task_ids=None, heldout_limit=N
 class VarexAdapter:
     system_prompt = SYSTEM_PROMPT
 
-    def __init__(self, *, data_dir, python_executable=None, **unknown):
+    def __init__(self, *, data_dir, python_executable=None, stable_shell_metadata=False, **unknown):
         if unknown:
             raise ValueError(f"unknown VAREX settings: {sorted(unknown)}")
         self.root = Path(data_dir).resolve()
+        self.stable_shell_metadata = stable_shell_metadata
         self.python_executable = python_path(python_executable)
         self.provenance = read_json(self.root / "provenance.json")
         # Integrity includes private labels and scorer. Sessions receive public inputs only.
@@ -255,11 +256,13 @@ class VarexAdapter:
                                  f"{form_values_text(fields)}PDF text layer:\n{text}")
         return cache[task["id"]]
 
-    async def open_session(self, task, *, observation_chars=OBSERVATION_CHARS):
+    async def open_session(self, task, *, artifact_path=None, artifact_relpath=None,
+                           observation_chars=OBSERVATION_CHARS):
         public = self.root / "public" / task["id"]
         return await VenvPDFSession(python_executable=self.python_executable,
                                    pdf=public / "document.pdf", schema=read_json(public / "schema.json"),
-                                   task=task["task"], observation_chars=observation_chars).start()
+                                   task=task["task"], observation_chars=observation_chars,
+                                   stable_shell_metadata=self.stable_shell_metadata).start()
 
     def score(self, records, output_dir):
         # Official code uses locale-default text I/O. Run it unchanged in UTF-8

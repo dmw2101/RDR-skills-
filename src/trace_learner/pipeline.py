@@ -71,6 +71,8 @@ def load_learner_config(path):
         raise ValueError("verifier.passing_examples must be true or false")
     if config["validation"].setdefault("changed_successes", "rerun") not in CHANGED_SUCCESSES:
         raise ValueError(f"validation.changed_successes must be one of {list(CHANGED_SUCCESSES)}")
+    if not isinstance(config["validation"].get("check_prior_successes", True), bool):
+        raise ValueError("validation.check_prior_successes must be true or false")
     # Incremental learning runs the worker itself, so it always needs the service and store.
     if config["validation"].get("enabled") or mode == "incremental":
         for name in ("service_url", "store"):
