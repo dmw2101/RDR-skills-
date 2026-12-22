@@ -1,0 +1,331 @@
+{
+  "summaries": [
+    {
+      "condition": "full",
+      "replicate": 0,
+      "model": "agent",
+      "mode": "full_0",
+      "docs": 5,
+      "fields": 41,
+      "exact_match": 0.975609756097561,
+      "exact_match_ci": 0.975609756097561,
+      "exact_match_normalized": 0.975609756097561,
+      "anls": 0.975609756097561,
+      "anls_ci": 0.975609756097561,
+      "anls_normalized": 0.975609756097561,
+      "perfect_docs": 4,
+      "perfect_docs_pct": 0.8,
+      "em_flat": 0.975609756097561,
+      "docs_flat": 5,
+      "perfect_flat": 4,
+      "perfect_flat_pct": 0.8,
+      "em_nested": 0,
+      "docs_nested": 0,
+      "perfect_nested": 0,
+      "perfect_nested_pct": 0,
+      "em_table": 0,
+      "docs_table": 0,
+      "perfect_table": 0,
+      "perfect_table_pct": 0
+    },
+    {
+      "condition": "none",
+      "replicate": 0,
+      "model": "agent",
+      "mode": "none_0",
+      "docs": 5,
+      "fields": 41,
+      "exact_match": 0.9512195121951219,
+      "exact_match_ci": 0.9512195121951219,
+      "exact_match_normalized": 0.9512195121951219,
+      "anls": 0.973170731707317,
+      "anls_ci": 0.973170731707317,
+      "anls_normalized": 0.973170731707317,
+      "perfect_docs": 4,
+      "perfect_docs_pct": 0.8,
+      "em_flat": 0.9512195121951219,
+      "docs_flat": 5,
+      "perfect_flat": 4,
+      "perfect_flat_pct": 0.8,
+      "em_nested": 0,
+      "docs_nested": 0,
+      "perfect_nested": 0,
+      "perfect_nested_pct": 0,
+      "em_table": 0,
+      "docs_table": 0,
+      "perfect_table": 0,
+      "perfect_table_pct": 0
+    },
+    {
+      "condition": "reduced",
+      "replicate": 0,
+      "model": "agent",
+      "mode": "reduced_0",
+      "docs": 5,
+      "fields": 41,
+      "exact_match": 1.0,
+      "exact_match_ci": 1.0,
+      "exact_match_normalized": 1.0,
+      "anls": 1.0,
+      "anls_ci": 1.0,
+      "anls_normalized": 1.0,
+      "perfect_docs": 5,
+      "perfect_docs_pct": 1.0,
+      "em_flat": 1.0,
+      "docs_flat": 5,
+      "perfect_flat": 5,
+      "perfect_flat_pct": 1.0,
+      "em_nested": 0,
+      "docs_nested": 0,
+      "perfect_nested": 0,
+      "perfect_nested_pct": 0,
+      "em_table": 0,
+      "docs_table": 0,
+      "perfect_table": 0,
+      "perfect_table_pct": 0
+    }
+  ],
+  "document_metrics": [
+    {
+      "task_id": "CDL-4",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 5,
+      "denominator": 5
+    },
+    {
+      "task_id": "CDL-4",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "eoir-29",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 10,
+      "denominator": 10
+    },
+    {
+      "task_id": "eoir-29",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "cdph276c",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 7,
+      "denominator": 7
+    },
+    {
+      "task_id": "cdph276c",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "fha2226",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 9,
+      "denominator": 10
+    },
+    {
+      "task_id": "fha2226",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "task_id": "GSA19R-22",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 9,
+      "denominator": 9
+    },
+    {
+      "task_id": "GSA19R-22",
+      "condition": "full",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "fha2226",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 8,
+      "denominator": 10
+    },
+    {
+      "task_id": "fha2226",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 0,
+      "denominator": 1
+    },
+    {
+      "task_id": "CDL-4",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 5,
+      "denominator": 5
+    },
+    {
+      "task_id": "CDL-4",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "cdph276c",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 7,
+      "denominator": 7
+    },
+    {
+      "task_id": "cdph276c",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "eoir-29",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 10,
+      "denominator": 10
+    },
+    {
+      "task_id": "eoir-29",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "GSA19R-22",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 9,
+      "denominator": 9
+    },
+    {
+      "task_id": "GSA19R-22",
+      "condition": "none",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "fha2226",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 10,
+      "denominator": 10
+    },
+    {
+      "task_id": "fha2226",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "CDL-4",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 5,
+      "denominator": 5
+    },
+    {
+      "task_id": "CDL-4",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "eoir-29",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 10,
+      "denominator": 10
+    },
+    {
+      "task_id": "eoir-29",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "GSA19R-22",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 9,
+      "denominator": 9
+    },
+    {
+      "task_id": "GSA19R-22",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    },
+    {
+      "task_id": "cdph276c",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "normalized_field_em",
+      "numerator": 7,
+      "denominator": 7
+    },
+    {
+      "task_id": "cdph276c",
+      "condition": "reduced",
+      "replicate": 0,
+      "metric": "perfect_document",
+      "numerator": 1,
+      "denominator": 1
+    }
+  ],
+  "scorer_revision": "3cce9c18530748cfc843f38c02e2f43e0694d167"
+}

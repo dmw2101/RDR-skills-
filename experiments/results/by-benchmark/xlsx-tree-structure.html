@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XLSX skill tree and dependencies</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #d9d8d3;
+  --node: #ffffff; --node-line: #b9b8b1; --accent: #2f5fd0; --accent-soft: #e6ecfb;
+  --true: #1f8a4c; --false: #c2462c; --dead-bg: #efefec; --dead-ink: #a5a49e;
+  --warn-bg: #fff4dc; --warn-ink: #7a5300; --root: #20201e; --root-ink: #ffffff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #9a9993; --line: #34332f;
+    --node: #23231f; --node-line: #4a4943; --accent: #7ea2ff; --accent-soft: #24304f;
+    --true: #5cc98a; --false: #f0826a; --dead-bg: #1b1b19; --dead-ink: #5c5b55;
+    --warn-bg: #3a2e12; --warn-ink: #f3cf7a; --root: #ecebe6; --root-ink: #161615;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #9a9993; --line: #34332f;
+  --node: #23231f; --node-line: #4a4943; --accent: #7ea2ff; --accent-soft: #24304f;
+  --true: #5cc98a; --false: #f0826a; --dead-bg: #1b1b19; --dead-ink: #5c5b55;
+  --warn-bg: #3a2e12; --warn-ink: #f3cf7a; --root: #ecebe6; --root-ink: #161615;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+       display: flex; flex-direction: column; }
+header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); background: var(--panel); }
+h1 { font-size: 17px; margin: 0 0 2px; }
+.sub { color: var(--muted); font-size: 12px; word-break: break-all; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; }
+.stats b { font-variant-numeric: tabular-nums; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+button, label.toggle { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+label.toggle { display: inline-flex; gap: 6px; align-items: center; }
+#dependencyToggle[hidden], #dependencyLegend[hidden] { display: none; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-left: auto; }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 4px; }
+.warnings { margin: 10px 0 0; padding: 8px 12px; background: var(--warn-bg); color: var(--warn-ink);
+  border-radius: 6px; font-size: 13px; }
+.warnings ul { margin: 0; padding-left: 18px; }
+main { flex: 1; display: flex; min-height: 0; }
+#canvas { flex: 1; overflow: auto; min-width: 0; }
+#detail { width: 380px; flex: none; border-left: 1px solid var(--line); background: var(--panel);
+  overflow: auto; padding: 14px 16px 24px; }
+@media (max-width: 820px) {
+  main { flex-direction: column; }
+  #canvas { min-height: 60vh; }
+  #detail { width: auto; border-left: 0; border-top: 1px solid var(--line); }
+  .legend { margin-left: 0; }
+}
+svg { display: block; }
+.edge { fill: none; stroke-width: 1.6; }
+.edge.t { stroke: var(--true); } .edge.s { stroke: var(--false); }
+.edge.dead { stroke: var(--dead-ink); stroke-dasharray: 4 4; }
+.edge.dependency { stroke: #8052b7; stroke-dasharray: 7 4; pointer-events: stroke; }
+.dependency-arrow { fill: #8052b7; }
+.node rect.box { fill: var(--node); stroke: var(--node-line); stroke-width: 1; }
+.node.root rect.box { fill: var(--root); stroke: var(--root); }
+.node.root text { fill: var(--root-ink); }
+.node.dead rect.box { fill: var(--dead-bg); stroke-dasharray: 3 3; }
+.node.dead text { fill: var(--dead-ink); }
+.node.flag rect.box { stroke: var(--warn-ink); stroke-width: 1.5; }
+.node.stop rect.box { stroke: var(--false); stroke-width: 1.5; }
+.node.stop .concl { fill: var(--false); }
+.node.selected rect.box { stroke: var(--accent); stroke-width: 2.5; }
+.node.onpath rect.box { stroke: var(--accent); stroke-width: 1.8; }
+.node { cursor: pointer; }
+.node text { fill: var(--ink); }
+.node .nid { font: 600 11px var(--mono); fill: var(--muted); }
+.node.root .nid { fill: var(--root-ink); opacity: .7; }
+.node .cond { font: 600 12.5px var(--mono); }
+.node .concl { font-size: 11.5px; fill: var(--muted); }
+.node.root .concl { fill: var(--root-ink); opacity: .8; }
+.node .fold { fill: var(--panel); stroke: var(--node-line); }
+.node .foldtxt { font: 700 12px var(--mono); fill: var(--muted); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#detail h2 { font-size: 15px; margin: 0 0 4px; }
+#detail h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 6px; }
+#detail .empty { color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); margin-right: 4px; }
+.pill.live { color: var(--true); border-color: var(--true); }
+.pill.dead { color: var(--dead-ink); }
+.pill.flag { color: var(--warn-ink); border-color: var(--warn-ink); }
+code, pre { font-family: var(--mono); font-size: 12px; }
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; overflow: auto;
+  white-space: pre-wrap; word-break: break-word; margin: 6px 0 0; }
+.frag { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 6px 0; }
+.frag .head { display: flex; gap: 8px; align-items: baseline; font-size: 12px; }
+.frag .fid { font-family: var(--mono); color: var(--muted); }
+.frag pre { margin-top: 6px; }
+.note { background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; padding: 6px 10px; font-size: 13px; margin: 6px 0; }
+.note.dead { background: var(--dead-bg); color: var(--muted); }
+ol.path { margin: 0; padding-left: 20px; font-size: 13px; }
+ol.path a { color: var(--accent); cursor: pointer; text-decoration: none; }
+ol.path .m { font-weight: 700; } ol.path .m.t { color: var(--true); } ol.path .m.f { color: var(--false); }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; margin: 0; }
+dl.meta dt { color: var(--muted); } dl.meta dd { margin: 0; word-break: break-all; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="sub" id="source"></div>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <label class="toggle"><input type="checkbox" id="hideDead"> Hide unreachable</label>
+    <label class="toggle" id="dependencyToggle" hidden><input type="checkbox" id="showDependencies" checked> Show dependencies</label>
+    <button id="expand">Expand all</button>
+    <button id="collapse">Collapse dead</button>
+    <button id="zoomOut" aria-label="Zoom out">−</button>
+    <button id="zoomReset">100%</button>
+    <button id="zoomIn" aria-label="Zoom in">+</button>
+    <button id="fit">Fit</button>
+    <div class="legend">
+      <span><i style="border-color:var(--true)"></i>child: tested when the parent fires</span>
+      <span><i style="border-color:var(--false)"></i>stopping rule</span>
+      <span><i style="border-color:var(--dead-ink);border-top-style:dashed"></i>unreachable</span>
+      <span id="dependencyLegend" hidden><i style="border-color:#8052b7;border-top-style:dashed"></i>procedure → prerequisite</span>
+    </div>
+  </div>
+  <div class="warnings" id="warnings" hidden></div>
+</header>
+<main>
+  <div id="canvas"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside id="detail"></aside>
+</main>
+<script id="data" type="application/json">{"title": "XLSX skill tree and dependencies (structure only)", "source": "trace2skill-xlsx-35b-combined/with-dependencies/trace2skill_xlsx_35b_combined/compiled/tree.json", "meta": {"max_selection_attempts": 3, "revision": 0, "root_id": 0, "schema_version": 2}, "stats": {"nodes": 11, "live": 11, "dead": 0, "orphan": 0, "depth": 1, "leaves": 10, "stops": 0, "terminals": 10}, "domains": {"operation": ["inspect_workbook", "read_analyze_data", "create_workbook", "edit_existing_workbook", "preserve_template", "financial_modeling", "format_cells", "create_or_edit_formulas", "recalculate_formulas", "verify_formulas", "transform_or_consolidate_data", "filter_or_match_values", "delete_rows", "clear_or_replace_cells", "handle_merged_cells", "verify_output"]}, "fragments_loaded": true, "warnings": [], "hide_unreachable": false, "nodes": [{"id": 0, "conditions": [], "conditions_json": "[]", "conclusion": {"type": "fragments", "ops": [], "summary": "0 fragments"}, "evidence": [], "children": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": false, "depth": 0, "path": []}, {"id": 1, "conditions": [], "conditions_json": "[]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_345bbede06d23ac5", "text": "[Source text omitted]", "short": "frag_345bbede06d23ac5", "role": "instruction", "lines": [11, 12], "missing": false}, {"id": "frag_02380231201598a2", "text": "[Source text omitted]", "short": "frag_02380231201598a2", "role": "instruction", "lines": [67, 67], "missing": false}, {"id": "frag_c47df9db8a384bd4", "text": "[Source text omitted]", "short": "frag_c47df9db8a384bd4", "role": "instruction", "lines": [71, 83], "missing": false}, {"id": "frag_87a7807260354950", "text": "[Source text omitted]", "short": "frag_87a7807260354950", "role": "instruction", "lines": [85, 85], "missing": false}, {"id": "frag_97743076d3033638", "text": "[Source text omitted]", "short": "frag_97743076d3033638", "role": "instruction", "lines": [110, 113], "missing": false}, {"id": "frag_11b655b88b9a6f4a", "text": "[Source text omitted]", "short": "frag_11b655b88b9a6f4a", "role": "instruction", "lines": [115, 127], "missing": false}, {"id": "frag_04cca995622d6f10", "text": "[Source text omitted]", "short": "frag_04cca995622d6f10", "role": "instruction", "lines": [130, 141], "missing": false}, {"id": "frag_2856cf0f6e86d6d6", "text": "[Source text omitted]", "short": "frag_2856cf0f6e86d6d6", "role": "instruction", "lines": [145, 156], "missing": false}, {"id": "frag_d5796e0d58195100", "text": "[Source text omitted]", "short": "frag_d5796e0d58195100", "role": "instruction", "lines": [158, 159], "missing": false}, {"id": "frag_545df3fc24916072", "text": "[Source text omitted]", "short": "frag_545df3fc24916072", "role": "instruction", "lines": [181, 198], "missing": false}, {"id": "frag_2415bc01c26498e6", "text": "[Source text omitted]", "short": "frag_2415bc01c26498e6", "role": "instruction", "lines": [200, 227], "missing": false}, {"id": "frag_ab754091376f3386", "text": "[Source text omitted]", "short": "frag_ab754091376f3386", "role": "instruction", "lines": [276, 301], "missing": false}, {"id": "frag_b23afb1c0b45fc93", "text": "[Source text omitted]", "short": "frag_b23afb1c0b45fc93", "role": "instruction", "lines": [303, 321], "missing": false}, {"id": "frag_e4c88d42a7cfdca2", "text": "[Source text omitted]", "short": "frag_e4c88d42a7cfdca2", "role": "instruction", "lines": [323, 323], "missing": false}, {"id": "frag_cbccff756663b864", "text": "[Source text omitted]", "short": "frag_cbccff756663b864", "role": "instruction", "lines": [325, 325], "missing": false}, {"id": "frag_195a5e232bb5e4fb", "text": "[Source text omitted]", "short": "frag_195a5e232bb5e4fb", "role": "instruction", "lines": [328, 330], "missing": false}, {"id": "frag_e04e51b68174ea13", "text": "[Source text omitted]", "short": "frag_e04e51b68174ea13", "role": "instruction", "lines": [332, 335], "missing": false}, {"id": "frag_40d0c15bf2cb3f55", "text": "[Source text omitted]", "short": "frag_40d0c15bf2cb3f55", "role": "instruction", "lines": [338, 355], "missing": false}, {"id": "frag_75248057c18fa31d", "text": "[Source text omitted]", "short": "frag_75248057c18fa31d", "role": "instruction", "lines": [358, 360], "missing": false}, {"id": "frag_0c9bfec4605d6a81", "text": "[Source text omitted]", "short": "frag_0c9bfec4605d6a81", "role": "instruction", "lines": [362, 362], "missing": false}, {"id": "frag_397d217505e344ba", "text": "[Source text omitted]", "short": "frag_397d217505e344ba", "role": "instruction", "lines": [364, 377], "missing": false}, {"id": "frag_dd046a58cdd8789a", "text": "[Source text omitted]", "short": "frag_dd046a58cdd8789a", "role": "instruction", "lines": [380, 385], "missing": false}, {"id": "frag_d6a7515eaaf32b71", "text": "[Source text omitted]", "short": "frag_d6a7515eaaf32b71", "role": "instruction", "lines": [388, 390], "missing": false}, {"id": "frag_f4f5798e303f38dc", "text": "[Source text omitted]", "short": "frag_f4f5798e303f38dc", "role": "instruction", "lines": [393, 401], "missing": false}, {"id": "frag_3d337cc7413a3272", "text": "[Source text omitted]", "short": "frag_3d337cc7413a3272", "role": "instruction", "lines": [403, 411], "missing": false}, {"id": "frag_b5effb20890a3cb0", "text": "[Source text omitted]", "short": "frag_b5effb20890a3cb0", "role": "instruction", "lines": [413, 419], "missing": false}, {"id": "frag_72f4261e3db4ce53", "text": "[Source text omitted]", "short": "frag_72f4261e3db4ce53", "role": "instruction", "lines": [422, 422], "missing": false}, {"id": "frag_b1b2c9c8f4c578c8", "text": "[Source text omitted]", "short": "frag_b1b2c9c8f4c578c8", "role": "instruction", "lines": [424, 425], "missing": false}, {"id": "frag_7aaf3b255552bbf2", "text": "[Source text omitted]", "short": "frag_7aaf3b255552bbf2", "role": "instruction", "lines": [428, 428], "missing": false}, {"id": "frag_0105782d6ca3a408", "text": "[Source text omitted]", "short": "frag_0105782d6ca3a408", "role": "instruction", "lines": [431, 435], "missing": false}, {"id": "frag_a46754a918c2b18d", "text": "[Source text omitted]", "short": "frag_a46754a918c2b18d", "role": "instruction", "lines": [438, 438], "missing": false}, {"id": "frag_2c5295a698c2a5f1", "text": "[Source text omitted]", "short": "frag_2c5295a698c2a5f1", "role": "instruction", "lines": [439, 443], "missing": false}, {"id": "frag_62cc84d131c008db", "text": "[Source text omitted]", "short": "frag_62cc84d131c008db", "role": "instruction", "lines": [446, 446], "missing": false}, {"id": "frag_cc0b8150a026b0cc", "text": "[Source text omitted]", "short": "frag_cc0b8150a026b0cc", "role": "instruction", "lines": [449, 449], "missing": false}, {"id": "frag_8f88843ab4ccf5cf", "text": "[Source text omitted]", "short": "frag_8f88843ab4ccf5cf", "role": "instruction", "lines": [452, 452], "missing": false}, {"id": "frag_f758c5087764e674", "text": "[Source text omitted]", "short": "frag_f758c5087764e674", "role": "instruction", "lines": [470, 473], "missing": false}, {"id": "frag_c2c902af8e622c36", "text": "[Source text omitted]", "short": "frag_c2c902af8e622c36", "role": "instruction", "lines": [475, 479], "missing": false}, {"id": "frag_2413426f67c31429", "text": "[Source text omitted]", "short": "frag_2413426f67c31429", "role": "instruction", "lines": [482, 484], "missing": false}], "summary": "38 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": false, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 2, "conditions": ["operation contains preserve_template"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"preserve_template\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_2997b94fa8f43f20", "text": "[Source text omitted]", "short": "frag_2997b94fa8f43f20", "role": "instruction", "lines": [14, 17], "missing": false}], "summary": "1 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 3, "conditions": ["operation contains financial_modeling"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"financial_modeling\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_d9f35d9667287fb2", "text": "[Source text omitted]", "short": "frag_d9f35d9667287fb2", "role": "instruction", "lines": [19, 19], "missing": false}, {"id": "frag_d62b38a3614a8bf8", "text": "[Source text omitted]", "short": "frag_d62b38a3614a8bf8", "role": "instruction", "lines": [21, 22], "missing": false}, {"id": "frag_1a4c3607a1f85906", "text": "[Source text omitted]", "short": "frag_1a4c3607a1f85906", "role": "instruction", "lines": [25, 29], "missing": false}, {"id": "frag_d0377454953dee3e", "text": "[Source text omitted]", "short": "frag_d0377454953dee3e", "role": "instruction", "lines": [31, 31], "missing": false}, {"id": "frag_6c6dbb10518b53b9", "text": "[Source text omitted]", "short": "frag_6c6dbb10518b53b9", "role": "instruction", "lines": [33, 33], "missing": false}, {"id": "frag_3f53452ebbbbf01e", "text": "[Source text omitted]", "short": "frag_3f53452ebbbbf01e", "role": "instruction", "lines": [34, 39], "missing": false}, {"id": "frag_0264e7a770e76ca9", "text": "[Source text omitted]", "short": "frag_0264e7a770e76ca9", "role": "instruction", "lines": [41, 41], "missing": false}, {"id": "frag_0dd7109f51d68e71", "text": "[Source text omitted]", "short": "frag_0dd7109f51d68e71", "role": "instruction", "lines": [43, 43], "missing": false}, {"id": "frag_2766ec66f4df77f3", "text": "[Source text omitted]", "short": "frag_2766ec66f4df77f3", "role": "instruction", "lines": [44, 46], "missing": false}, {"id": "frag_02f36ba6157d8514", "text": "[Source text omitted]", "short": "frag_02f36ba6157d8514", "role": "instruction", "lines": [48, 48], "missing": false}, {"id": "frag_8c7081e6828a7a35", "text": "[Source text omitted]", "short": "frag_8c7081e6828a7a35", "role": "instruction", "lines": [49, 53], "missing": false}, {"id": "frag_d9674cfb38bdc5c4", "text": "[Source text omitted]", "short": "frag_d9674cfb38bdc5c4", "role": "instruction", "lines": [55, 55], "missing": false}, {"id": "frag_dc66ccfca81b00b6", "text": "[Source text omitted]", "short": "frag_dc66ccfca81b00b6", "role": "instruction", "lines": [56, 61], "missing": false}], "summary": "13 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 4, "conditions": ["operation contains read_analyze_data"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"read_analyze_data\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_31981e931be408d4", "text": "[Source text omitted]", "short": "frag_31981e931be408d4", "role": "instruction", "lines": [87, 87], "missing": false}, {"id": "frag_4207c6fb017264e0", "text": "[Source text omitted]", "short": "frag_4207c6fb017264e0", "role": "instruction", "lines": [89, 90], "missing": false}, {"id": "frag_118756dde010d152", "text": "[Source text omitted]", "short": "frag_118756dde010d152", "role": "instruction", "lines": [92, 106], "missing": false}], "summary": "3 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 5, "conditions": ["operation contains transform_or_consolidate_data"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"transform_or_consolidate_data\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_9e5a42988fb01f96", "text": "[Source text omitted]", "short": "frag_9e5a42988fb01f96", "role": "instruction", "lines": [161, 165], "missing": false}], "summary": "1 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 6, "conditions": ["operation contains clear_or_replace_cells"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"clear_or_replace_cells\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_44a1adf0a3462921", "text": "[Source text omitted]", "short": "frag_44a1adf0a3462921", "role": "instruction", "lines": [167, 179], "missing": false}], "summary": "1 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 7, "conditions": ["operation contains delete_rows"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"delete_rows\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_9dbaa85c53369e0f", "text": "[Source text omitted]", "short": "frag_9dbaa85c53369e0f", "role": "instruction", "lines": [231, 256], "missing": false}], "summary": "1 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 8, "conditions": ["operation contains clear_or_replace_cells"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"clear_or_replace_cells\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_fc56463978fa198d", "text": "[Source text omitted]", "short": "frag_fc56463978fa198d", "role": "instruction", "lines": [258, 261], "missing": false}], "summary": "1 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 9, "conditions": ["operation contains filter_or_match_values"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"filter_or_match_values\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_38dc59a9a040943e", "text": "[Source text omitted]", "short": "frag_38dc59a9a040943e", "role": "instruction", "lines": [263, 274], "missing": false}], "summary": "1 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}, {"id": 10, "conditions": ["operation contains handle_merged_cells"], "conditions_json": "[\n  {\n    \"field\": \"operation\",\n    \"op\": \"contains\",\n    \"value\": \"handle_merged_cells\"\n  }\n]", "conclusion": {"type": "fragments", "ops": [{"id": "frag_c005c2e19f9f7398", "text": "[Source text omitted]", "short": "frag_c005c2e19f9f7398", "role": "instruction", "lines": [454, 468], "missing": false}], "summary": "1 fragments"}, "evidence": [], "children": [], "stopping": false, "status": "live", "dead_reason": null, "notes": [], "can_match": true, "can_fail": true, "depth": 1, "path": [{"id": 0, "matched": true}]}], "dependencies": [{"from": 3, "to": 2, "procedure": "financial_modeling_standards", "prerequisite": "preserve_template_conventions", "label": "financial_modeling_standards → preserve_template_conventions", "reason": "Target requires checking if existing template conventions override standards; candidate performs the study to establish this condition."}, {"from": 5, "to": 8, "procedure": "data_consolidation_pattern", "prerequisite": "clear_cell_values", "label": "data_consolidation_pattern → clear_cell_values", "reason": "Target step 1 explicitly requires writing None to clear old content. The candidate provides the specific guidance to assign None to cell.value to remove values without artifacts."}, {"from": 6, "to": 7, "procedure": "clear_stale_data", "prerequisite": "row_deletion_safety", "label": "clear_stale_data → row_deletion_safety", "reason": "Target deletes rows; candidate provides mandatory descending-order deletion logic to prevent index-shifting errors during execution."}]}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+  const byId = new Map(DATA.nodes.map(n => [n.id, n]));
+  const rootId = DATA.meta.root_id;
+  const NW = 250, NH = 58, DNH = 30, COLGAP = 70, ROWGAP = 14, PAD = 24;
+  const height = id => byId.get(id).status === "dead" ? DNH : NH;
+  const collapsed = new Set();
+  let hideDead = DATA.hide_unreachable, selected = rootId, zoom = 1;
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, attrs = {}, text) => {
+    const e = tag === "svg" || ["g","rect","text","path","circle","title","defs","marker"].includes(tag)
+      ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+
+  // ---- header -----------------------------------------------------------
+  $("title").textContent = DATA.title;
+  $("source").textContent = DATA.source;
+  const s = DATA.stats;
+  const statItems = [["Nodes", s.nodes], ["Reachable", s.live], ["Unreachable", s.dead],
+    ["Possible terminals", s.terminals], ["Stopping rules", s.stops], ["Leaves", s.leaves], ["Max depth", s.depth]];
+  if (s.orphan) statItems.push(["Disconnected", s.orphan]);
+  for (const [k, v] of statItems) {
+    const sp = el("span"); sp.append(k + ": "); sp.append(el("b", {}, String(v))); $("stats").append(sp);
+  }
+  if (DATA.warnings.length) {
+    const w = $("warnings"); w.hidden = false;
+    const ul = el("ul"); DATA.warnings.forEach(t => ul.append(el("li", {}, t))); w.append(ul);
+  }
+  $("hideDead").checked = hideDead;
+  $("hideDead").onchange = e => { hideDead = e.target.checked; render(); };
+  $("dependencyToggle").hidden = $("dependencyLegend").hidden = !DATA.dependencies.length;
+  $("showDependencies").onchange = render;
+  $("expand").onclick = () => { collapsed.clear(); render(); };
+  $("collapse").onclick = () => {
+    // Fold every unreachable node so each dead subtree shows as one grey box.
+    DATA.nodes.forEach(n => { if (n.status === "dead") collapsed.add(n.id); });
+    render();
+  };
+  const setZoom = z => { zoom = Math.min(2, Math.max(0.3, z)); $("zoomReset").textContent = Math.round(zoom * 100) + "%"; render(); };
+  $("zoomIn").onclick = () => setZoom(zoom * 1.2);
+  $("zoomOut").onclick = () => setZoom(zoom / 1.2);
+  $("zoomReset").onclick = () => setZoom(1);
+  $("fit").onclick = () => { fit(0.25); centreRoot(); };
+  function fit(min) {
+    const c = $("canvas"), vb = $("svg").viewBox.baseVal;
+    setZoom(Math.max(min, Math.min(1, c.clientWidth / vb.width, c.clientHeight / vb.height)));
+  }
+  function centreRoot() {
+    const c = $("canvas"), p = layout().get(rootId);
+    c.scrollLeft = 0;
+    c.scrollTop = Math.max(0, (p.y + PAD) * zoom - c.clientHeight / 2);
+  }
+
+  // ---- layout -----------------------------------------------------------
+  // Children in evaluation (insertion) order, top to bottom.
+  function kids(n, all) {
+    const out = [];
+    for (const c of n.children) {
+      if (!byId.has(c)) continue;
+      if (!all && hideDead && byId.get(c).status === "dead") continue;
+      out.push(c);
+    }
+    return out;
+  }
+  function layout() {
+    const pos = new Map(); let row = 0; const seen = new Set();
+    const place = (id, depth) => {
+      if (seen.has(id)) return null; seen.add(id);
+      const n = byId.get(id);
+      const ch = collapsed.has(id) ? [] : kids(n, false);
+      const ys = ch.map(c => place(c, depth + 1)).filter(y => y !== null);
+      let y;  // vertical centre
+      if (!ys.length) { y = row + height(id) / 2; row += height(id) + ROWGAP; }
+      else y = (ys[0] + ys[ys.length - 1]) / 2;
+      pos.set(id, { x: depth * (NW + COLGAP), y, kids: ch });
+      return y;
+    };
+    place(rootId, 0);
+    return pos;
+  }
+
+  // ---- render -----------------------------------------------------------
+  function render() {
+    const pos = layout();
+    const svg = $("svg"); svg.replaceChildren();
+    let maxX = 0, maxY = 0;
+    pos.forEach((p, id) => { maxX = Math.max(maxX, p.x + NW); maxY = Math.max(maxY, p.y + height(id) / 2); });
+    const dependencies = $("showDependencies").checked
+      ? DATA.dependencies.filter(edge => pos.has(edge.from) && pos.has(edge.to)) : [];
+    const W = maxX + PAD * 2 + 20 + dependencies.length * 12, H = maxY + PAD * 2;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W * zoom); svg.setAttribute("height", H * zoom);
+    const root = el("g", { transform: `translate(${PAD},${PAD})` }); svg.append(root);
+    const edges = el("g"), dependencyEdges = el("g"), nodesG = el("g");
+    root.append(edges, dependencyEdges, nodesG);
+    if (dependencies.length) {
+      const defs = el("defs");
+      const arrow = el("marker", { id: "dependencyArrow", viewBox: "0 0 8 8", refX: 8,
+        refY: 4, markerWidth: 6, markerHeight: 6, orient: "auto" });
+      arrow.append(el("path", { class: "dependency-arrow", d: "M0,0 L8,4 L0,8 Z" }));
+      defs.append(arrow); svg.prepend(defs);
+      dependencies.forEach((edge, i) => {
+        const source = pos.get(edge.from), target = pos.get(edge.to);
+        const y1 = source.y - 7, y2 = target.y + 7, lane = maxX + 12 * (i + 1);
+        const path = el("path", { class: "edge dependency", "marker-end": "url(#dependencyArrow)",
+          d: `M${source.x + NW},${y1} H${lane} V${y2} H${target.x + NW + 1}` });
+        path.append(el("title", {}, edge.label + "\n" + edge.reason));
+        dependencyEdges.append(path);
+      });
+    }
+    const onPath = new Set((byId.get(selected)?.path || []).map(p => p.id));
+
+    pos.forEach((p, id) => {
+      const n = byId.get(id);
+      for (const c of p.kids) {
+        const q = pos.get(c); if (!q) continue;
+        const child = byId.get(c), dead = child.status === "dead";
+        const cls = (child.stopping ? "s" : "t") + (dead ? " dead" : "");
+        const x1 = p.x + NW, y1 = p.y, x2 = q.x, y2 = q.y, mx = (x1 + x2) / 2;
+        edges.append(el("path", { class: "edge " + cls, d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}` }));
+      }
+    });
+
+    pos.forEach((p, id) => {
+      const n = byId.get(id);
+      const flagged = n.status === "live" && n.notes.length;
+      const cls = ["node", id === rootId ? "root" : "", n.status === "dead" ? "dead" : "", n.stopping ? "stop" : "",
+        flagged ? "flag" : "", id === selected ? "selected" : "", onPath.has(id) ? "onpath" : ""].join(" ");
+      const h = height(id), dead = n.status === "dead";
+      const g = el("g", { class: cls, transform: `translate(${p.x},${p.y - h / 2})`, tabindex: 0 });
+      g.append(el("title", {}, n.dead_reason || n.notes.join("\n") || `Node #${id}`));
+      g.append(el("rect", { class: "box", width: NW, height: h, rx: 8 }));
+      const cond = n.conditions.length ? n.conditions.join(" ∧ ") : (id === rootId ? "root · always true" : "always true");
+      if (dead) {  // compact: one line, details in the side panel
+        g.append(el("text", { class: "nid", x: 10, y: 19 }, "#" + id));
+        g.append(el("text", { class: "cond", x: 44, y: 19 }, clip(cond, 27)));
+      } else {
+        g.append(el("text", { class: "nid", x: 10, y: 17 }, "#" + id + (flagged ? "  ⚠ " + (n.can_match ? "always true" : "never true") : "")));
+        g.append(el("text", { class: "cond", x: 10, y: 34 }, clip(cond, 32)));
+        g.append(el("text", { class: "concl", x: 10, y: 50 }, clip(n.conclusion.summary, 40)));
+      }
+      const all = kids(n, false);
+      if (all.length) {
+        const fx = NW, fy = h / 2;
+        const fold = el("g");
+        fold.append(el("circle", { class: "fold", cx: fx, cy: fy, r: 8 }));
+        fold.append(el("text", { class: "foldtxt", x: fx, y: fy }, collapsed.has(id) ? "+" : "−"));
+        fold.addEventListener("click", e => { e.stopPropagation(); collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); render(); });
+        g.append(fold);
+      }
+      g.addEventListener("click", () => select(id));
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); } });
+      nodesG.append(g);
+    });
+  }
+
+  // ---- detail panel -----------------------------------------------------
+  function select(id) {
+    selected = id;
+    // Make sure the selected node is visible.
+    for (const p of byId.get(id).path) collapsed.delete(p.id);
+    if (hideDead && byId.get(id).status === "dead") { hideDead = false; $("hideDead").checked = false; }
+    render(); showDetail(id);
+  }
+  function showDetail(id) {
+    const n = byId.get(id), d = $("detail"); d.replaceChildren();
+    d.append(el("h2", {}, `Node #${id}` + (id === rootId ? " (root default)" : n.stopping ? " (stopping rule)" : "")));
+    const pills = el("div");
+    pills.append(el("span", { class: "pill " + n.status }, n.status === "live" ? "reachable" : n.status === "dead" ? "unreachable" : "disconnected"));
+    if (n.status === "live" && !n.can_match) pills.append(el("span", { class: "pill flag" }, "never true"));
+    if (n.status === "live" && n.can_match && !n.can_fail && n.conditions.length) pills.append(el("span", { class: "pill flag" }, "always true"));
+    d.append(pills);
+    if (n.dead_reason) d.append(el("div", { class: "note dead" }, n.dead_reason));
+    n.notes.forEach(t => d.append(el("div", { class: "note" }, t)));
+
+    d.append(el("h3", {}, "Conditions (all must hold)"));
+    if (!n.conditions.length) d.append(el("div", { class: "empty" }, "None: always true."));
+    else { const ul = el("ul"); n.conditions.forEach(c => { const li = el("li"); li.append(el("code", {}, c)); ul.append(li); }); d.append(ul); }
+
+    const prerequisites = DATA.dependencies.filter(edge => edge.from === id);
+    d.append(el("h3", {}, `Dependencies / prerequisites (${prerequisites.length})`));
+    if (!prerequisites.length) d.append(el("div", { class: "empty" }, "None recorded."));
+    else {
+      const ul = el("ul");
+      prerequisites.forEach(edge => {
+        const li = el("li"), a = el("a", { href: "#" }, `${edge.prerequisite} (#${edge.to})`);
+        a.onclick = e => { e.preventDefault(); select(edge.to); };
+        li.append(a, " — ", edge.reason);
+        ul.append(li);
+      });
+      d.append(ul);
+    }
+
+    d.append(el("h3", {}, "Conclusion"));
+    if (id === rootId) d.append(el("div", { class: "empty" }, "Reported only when no child of the root fires."));
+    if (n.conclusion.type === "stop") {
+      d.append(el("div", { class: "note" }, "Stopping rule: when it fires, its parent's conclusion is not reported and nothing replaces it."));
+    } else if (n.conclusion.type === "fragments") {
+      if (!n.conclusion.ops.length) d.append(el("div", { class: "empty" }, "No fragments."));
+      for (const op of n.conclusion.ops) {
+        const box = el("div", { class: "frag" }), head = el("div", { class: "head" });
+        head.append(el("span", { class: "fid" }, op.id));
+        if (op.lines && op.lines[0] != null) head.append(el("span", { class: "fid" }, `lines ${op.lines[0]}–${op.lines[1]}`));
+        box.append(head);
+        if (op.text) box.append(el("pre", {}, op.text.replace(/\s+$/, "")));
+        else if (op.missing) box.append(el("div", { class: "empty" }, "Not found in the fragment catalogue."));
+        d.append(box);
+      }
+      if (!DATA.fragments_loaded) d.append(el("div", { class: "empty" }, "No fragment catalogue loaded. Pass --fragments to show the text."));
+    } else d.append(el("pre", {}, n.conclusion.json));
+
+    d.append(el("h3", {}, "Route from root"));
+    if (!n.path.length) d.append(el("div", { class: "empty" }, "This is the root."));
+    else {
+      const ol = el("ol", { class: "path" });
+      for (const step of n.path) {
+        const li = el("li"), a = el("a", {}, "#" + step.id);
+        a.onclick = () => select(step.id);
+        const sn = byId.get(step.id);
+        li.append(a, " ", el("code", {}, sn.conditions.join(" ∧ ") || "always"), " → ",
+          el("span", { class: "m t" }, "fires"));
+        ol.append(li);
+      }
+      const last = el("li"); last.append(el("b", {}, "#" + id)); ol.append(last);
+      d.append(ol);
+    }
+
+    d.append(el("h3", {}, `Children (${n.children.length})`));
+    if (!n.children.length) d.append(el("div", { class: "empty" }, "None: when this node fires it reports its conclusion."));
+    const ch = el("ul");
+    for (const c of n.children) {
+      const li = el("li"), a = el("a", { href: "#" }, "#" + c);
+      a.onclick = e => { e.preventDefault(); select(c); }; li.append(a);
+      if (byId.get(c).stopping) li.append(el("span", { class: "empty" }, "  (stopping rule)"));
+      if (byId.get(c).status === "dead") li.append(el("span", { class: "empty" }, "  (unreachable)"));
+      ch.append(li);
+    }
+    d.append(ch);
+
+    d.append(el("h3", {}, `Evidence (${n.evidence.length})`));
+    if (n.evidence.length) d.append(el("pre", {}, JSON.stringify(n.evidence, null, 2)));
+    else d.append(el("div", { class: "empty" }, "No stored cases."));
+
+    d.append(el("h3", {}, "Raw conditions"));
+    d.append(el("pre", {}, n.conditions_json));
+
+    d.append(el("h3", {}, "Tree"));
+    const dl = el("dl", { class: "meta" });
+    for (const [k, v] of Object.entries(DATA.meta)) dl.append(el("dt", {}, k), el("dd", {}, typeof v === "object" ? JSON.stringify(v) : String(v)));
+    for (const [k, v] of Object.entries(DATA.domains)) dl.append(el("dt", {}, "domain: " + k), el("dd", {}, v.join(", ")));
+    d.append(dl);
+  }
+
+  render(); showDetail(rootId);
+  fit(0.6); centreRoot();
+})();
+</script>
+</body>
+</html>

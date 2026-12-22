@@ -1,0 +1,272 @@
+{
+  "run_id": "a584f46b6c0d1cb91536eeb0ada74a2ed0fcbf4b01e2d08898823b2f04cd3df5",
+  "usage": {
+    "none": {
+      "episodes": 5,
+      "completed": 5,
+      "failures": {
+        "completed": 5
+      },
+      "agent_model_calls": 45,
+      "resolver_model_calls": 0,
+      "input_tokens": 114783,
+      "output_tokens": 8416,
+      "cost_usd": null,
+      "cached_input_tokens": 48272,
+      "episode_seconds": 136.29842923000012,
+      "selection_seconds": 0.0005359879999105033,
+      "selected_markdown_characters": 0
+    },
+    "full": {
+      "episodes": 5,
+      "completed": 5,
+      "failures": {
+        "completed": 5
+      },
+      "agent_model_calls": 40,
+      "resolver_model_calls": 0,
+      "input_tokens": 223174,
+      "output_tokens": 9142,
+      "cost_usd": null,
+      "cached_input_tokens": 26576,
+      "episode_seconds": 141.51692221999986,
+      "selection_seconds": 0.001132398999857287,
+      "selected_markdown_characters": 40175
+    },
+    "reduced": {
+      "episodes": 5,
+      "completed": 5,
+      "failures": {
+        "completed": 5
+      },
+      "agent_model_calls": 47,
+      "resolver_model_calls": 0,
+      "input_tokens": 203810,
+      "output_tokens": 9929,
+      "cost_usd": null,
+      "cached_input_tokens": 35072,
+      "episode_seconds": 253.7952856400001,
+      "selection_seconds": 0.0589741320001167,
+      "selected_markdown_characters": 15635
+    }
+  },
+  "benchmark_summaries": [
+    {
+      "condition": "full",
+      "replicate": 0,
+      "model": "agent",
+      "mode": "full_0",
+      "docs": 5,
+      "fields": 41,
+      "exact_match": 0.975609756097561,
+      "exact_match_ci": 0.975609756097561,
+      "exact_match_normalized": 0.975609756097561,
+      "anls": 0.975609756097561,
+      "anls_ci": 0.975609756097561,
+      "anls_normalized": 0.975609756097561,
+      "perfect_docs": 4,
+      "perfect_docs_pct": 0.8,
+      "em_flat": 0.975609756097561,
+      "docs_flat": 5,
+      "perfect_flat": 4,
+      "perfect_flat_pct": 0.8,
+      "em_nested": 0,
+      "docs_nested": 0,
+      "perfect_nested": 0,
+      "perfect_nested_pct": 0,
+      "em_table": 0,
+      "docs_table": 0,
+      "perfect_table": 0,
+      "perfect_table_pct": 0
+    },
+    {
+      "condition": "none",
+      "replicate": 0,
+      "model": "agent",
+      "mode": "none_0",
+      "docs": 5,
+      "fields": 41,
+      "exact_match": 0.9512195121951219,
+      "exact_match_ci": 0.9512195121951219,
+      "exact_match_normalized": 0.9512195121951219,
+      "anls": 0.973170731707317,
+      "anls_ci": 0.973170731707317,
+      "anls_normalized": 0.973170731707317,
+      "perfect_docs": 4,
+      "perfect_docs_pct": 0.8,
+      "em_flat": 0.9512195121951219,
+      "docs_flat": 5,
+      "perfect_flat": 4,
+      "perfect_flat_pct": 0.8,
+      "em_nested": 0,
+      "docs_nested": 0,
+      "perfect_nested": 0,
+      "perfect_nested_pct": 0,
+      "em_table": 0,
+      "docs_table": 0,
+      "perfect_table": 0,
+      "perfect_table_pct": 0
+    },
+    {
+      "condition": "reduced",
+      "replicate": 0,
+      "model": "agent",
+      "mode": "reduced_0",
+      "docs": 5,
+      "fields": 41,
+      "exact_match": 1.0,
+      "exact_match_ci": 1.0,
+      "exact_match_normalized": 1.0,
+      "anls": 1.0,
+      "anls_ci": 1.0,
+      "anls_normalized": 1.0,
+      "perfect_docs": 5,
+      "perfect_docs_pct": 1.0,
+      "em_flat": 1.0,
+      "docs_flat": 5,
+      "perfect_flat": 5,
+      "perfect_flat_pct": 1.0,
+      "em_nested": 0,
+      "docs_nested": 0,
+      "perfect_nested": 0,
+      "perfect_nested_pct": 0,
+      "em_table": 0,
+      "docs_table": 0,
+      "perfect_table": 0,
+      "perfect_table_pct": 0
+    }
+  ],
+  "paired_comparisons": {
+    "normalized_field_em:reduced_minus_full": {
+      "delta": 0.024390243902439046,
+      "paired_document_bootstrap_95pct": [
+        0.0,
+        0.06818181818181823
+      ],
+      "documents": 5,
+      "samples": 2000
+    },
+    "normalized_field_em:reduced_minus_none": {
+      "delta": 0.04878048780487809,
+      "paired_document_bootstrap_95pct": [
+        0.0,
+        0.13636363636363635
+      ],
+      "documents": 5,
+      "samples": 2000
+    },
+    "perfect_document:reduced_minus_full": {
+      "delta": 0.19999999999999996,
+      "paired_document_bootstrap_95pct": [
+        0.0,
+        0.6
+      ],
+      "documents": 5,
+      "samples": 2000
+    },
+    "perfect_document:reduced_minus_none": {
+      "delta": 0.19999999999999996,
+      "paired_document_bootstrap_95pct": [
+        0.0,
+        0.6
+      ],
+      "documents": 5,
+      "samples": 2000
+    }
+  },
+  "preflight_skill": [
+    {
+      "type": "skill_request",
+      "request": {
+        "skill_id": "pdf",
+        "task": "Extract the requested information from the PDF into JSON matching the supplied schema.",
+        "context": {},
+        "artifact_id": "00a86df003937446470df7f2827e60992fbad8759003b0411939da1c1e2edafe"
+      }
+    },
+    {
+      "type": "skill",
+      "request": {
+        "skill_id": "pdf",
+        "task": "Extract the requested information from the PDF into JSON matching the supplied schema.",
+        "context": {},
+        "artifact_id": "00a86df003937446470df7f2827e60992fbad8759003b0411939da1c1e2edafe"
+      },
+      "response": {
+        "artifact_id": "00a86df003937446470df7f2827e60992fbad8759003b0411939da1c1e2edafe",
+        "source_fingerprint": "9f78b8359fbd4943ad260a7a1e436e5a96503406d6c34e99f69223d647d85b9c",
+        "resolver_revision": "7a7f1c4daa160314ac050414b782958d19d34a4fdce175dbf0e472bcf9f747fa",
+        "metadata": {
+          "case": {
+            "operation": [
+              "extract_content"
+            ],
+            "source_kind": "unknown"
+          },
+          "fragment_ids": [
+            "frag_4ea0d64126b63b79",
+            "frag_5137f8cc98f615a1",
+            "frag_0c38f714982297ef",
+            "frag_1f5a90e3a1bc9b67",
+            "frag_f528999368cfb7c2",
+            "frag_13b5ef3798abeaed",
+            "frag_81f5ceb3e0771017",
+            "frag_e613dd09483cc8b4",
+            "frag_a55290340bcbaf40",
+            "frag_b6c674a3bc7adc54",
+            "frag_8f37dce7cb01784c",
+            "frag_ad5514f244a03a22",
+            "frag_225eb9256d453b34",
+            "frag_0aead52aa1fe9527",
+            "frag_48b53b698a42dfbe",
+            "frag_4d7c3302c472b940",
+            "frag_a5bd993c9fa20a77",
+            "frag_859a2db8c971a7ff",
+            "frag_b9811cc6146fd50d",
+            "frag_6ced6c877b83ce17"
+          ],
+          "path": [
+            {
+              "node_id": 0,
+              "matched": true
+            },
+            {
+              "node_id": 1,
+              "matched": true
+            },
+            {
+              "node_id": 2,
+              "matched": false
+            },
+            {
+              "node_id": 18,
+              "matched": false
+            },
+            {
+              "node_id": 26,
+              "matched": false
+            },
+            {
+              "node_id": 30,
+              "matched": false
+            },
+            {
+              "node_id": 32,
+              "matched": false
+            }
+          ]
+        },
+        "usage": {
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "markdown_sha256": "2a5321c68d03df8d2ec98a3b2739ed623c97c0f001cae72ae1d55b26b6fd8d13",
+      "seconds": 0.04231562899997243
+    }
+  ],
+  "protocol": "Controlled agent harness; not an exact reproduction of a published agent protocol",
+  "interpretation": "Confidence intervals are not an equivalence test. Pre-register a non-inferiority margin before final evaluation."
+}
