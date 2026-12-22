@@ -37,12 +37,15 @@ class OpenAICompatibleClient:
     SAMPLING = ("top_p", "top_k", "min_p", "presence_penalty", "repetition_penalty")
 
     def __init__(self, *, base_url, model, api_key_env="MODEL_API_KEY", temperature=0,
-                 max_tokens=2048, seed=None, timeout=90, provider=None, **options):
+                 max_tokens=2048, seed=None, timeout=90, provider=None,
+                 chat_template_kwargs=None, **options):
         self.sampling = {name: options.pop(name) for name in self.SAMPLING if options.get(name) is not None}
         if options:
             raise ValueError(f"unknown model settings: {sorted(options)}")
         if provider is not None and not isinstance(provider, dict):
             raise ValueError("provider settings must be an object")
+        if chat_template_kwargs is not None and not isinstance(chat_template_kwargs, dict):
+            raise ValueError("chat_template_kwargs must be an object")
         parsed = urlparse(base_url)
         local = parsed.hostname in ("localhost", "127.0.0.1", "::1")
         if parsed.scheme != "https" and not (parsed.scheme == "http" and local):
@@ -57,6 +60,7 @@ class OpenAICompatibleClient:
         self.temperature, self.max_tokens = temperature, max_tokens
         self.seed, self.timeout = seed, timeout
         self.provider = dict(provider) if provider is not None else None
+        self.chat_template_kwargs = dict(chat_template_kwargs) if chat_template_kwargs is not None else None
 
     async def complete(self, messages, tools, seed=None, tool_choice=None):
         """seed: use this seed for one call instead of the client's (e.g. to re-ask a question).
@@ -75,6 +79,8 @@ class OpenAICompatibleClient:
             payload["seed"] = seed
         if self.provider is not None:
             payload["provider"] = self.provider
+        if self.chat_template_kwargs is not None:
+            payload["chat_template_kwargs"] = self.chat_template_kwargs
         data, retries, timing = await self._post(payload)
         choice = data["choices"][0]
         original = choice["message"]

@@ -1,0 +1,91 @@
+{
+  "lf_clean_and_place_into_fridge": {
+    "counterexamples": [
+      "put a clean lettuce in fridge",
+      "clean some lettuce and put it in diningtable",
+      "clean some knife and put it in drawer",
+      "cool some mug and put it in cabinet"
+    ],
+    "description": "The task sentence explicitly asks to clean some object and then put it in the fridge, i.e. it has the phrasing 'clean <object> and put it in fridge' (a Clean & Place task whose destination is the fridge, with an explicit clean step). False if the task asks to cool the object, if it only asks to put an already-clean object in the fridge without a clean step, or if the destination is not the fridge.",
+    "examples": [
+      "clean some plate and put it in fridge",
+      "clean a mug and put it in fridge"
+    ],
+    "scope": "document"
+  },
+  "lf_heat_cool_task_20to24_containers": {
+    "counterexamples": [
+      "'cool some pot and put it in countertop' with cabinet 9..1, drawer 9..1, fridge 1 (19 containers, below 20)",
+      "'put a cool bread in countertop' with 11 cabinets, 3 drawers, 1 fridge (15 containers)",
+      "'clean some spoon and put it in diningtable' with 16 cabinets, 5 drawers, 1 fridge (clean task, not heat/cool)",
+      "any heat/cool task room listing 25 or more closed containers"
+    ],
+    "description": "True when (a) the task sentence is a heat or cool transform task (wording uses 'heat'/'warm'/'cool'/'a cool'/'cold'), AND (b) the starting room description lists at least 20 but fewer than 25 closed containers, i.e. cabinets + drawers + fridge number 20, 21, 22, 23 or 24.",
+    "examples": [
+      "'heat some egg and put it in countertop' with a room listing cabinet 19..1, drawer 4..1, fridge 1 (19+4+1 = 24 closed containers)"
+    ],
+    "scope": "document"
+  },
+  "lf_hot_object_into_fridge": {
+    "counterexamples": [
+      "cool some pot and put it in countertop.",
+      "put a cool bread in countertop.",
+      "clean some spoon and put it in diningtable.",
+      "heat some bread and put it in diningtable."
+    ],
+    "description": "The task sentence asks to put a HOT object in the FRIDGE, i.e. it has the phrasing 'put a hot <object> in fridge' (a Heat & Place task whose destination is the fridge, the cooling appliance). True: 'put a hot apple in fridge.' False: 'cool some pot and put it in countertop', 'put a cool bread in countertop', 'clean some spoon and put it in diningtable', or any heat/clean task whose destination is not the fridge.",
+    "examples": [
+      "put a hot apple in fridge."
+    ],
+    "scope": "document"
+  },
+  "lf_large_room_plain_find_task": {
+    "counterexamples": [
+      "'heat some tomato and put it in countertop.' (has a transform verb)",
+      "'cool some pot and put it in countertop.' (has a transform verb)",
+      "'find the cd and put it in drawer.' in a room listing only 3 drawers"
+    ],
+    "description": "True when the task sentence is a plain find-and-place request — it asks to find/put one or more objects into a receptacle and contains NO state-change verb (no 'clean', 'heat', 'warm', 'cool', 'examine', 'under the desklamp') — AND the starting room description lists at least 10 closed containers (drawers, cabinets, or fridges).",
+    "examples": [
+      "'find two cd and put them in drawer.' in a room that lists drawer 1 through drawer 10",
+      "'find two mug and put them in cabinet.' in a kitchen listing 12 cabinets and 3 drawers"
+    ],
+    "scope": "document"
+  },
+  "lf_look_at_under_desklamp": {
+    "counterexamples": [
+      "Your task is to: examine the cd with the desklamp.",
+      "Your task is to: put the cd in the shelf.",
+      "Your task is to: clean the cup with the sink."
+    ],
+    "description": "The task sentence is an Examine-in-Light goal phrased as 'look at <object> under the desklamp', i.e. the goal uses the wording 'look at' ... 'under the desklamp' (a spatial 'under' phrasing), as opposed to phrasings like 'examine <object> with the desklamp'.",
+    "examples": [
+      "Your task is to: look at cd under the desklamp."
+    ],
+    "scope": "document"
+  },
+  "lf_many_containers_cool_task": {
+    "counterexamples": [
+      "a room listing 11 cabinets and 3 drawers with task 'put a cool bread in countertop.'",
+      "a room listing 26 cabinets and 12 drawers with task 'put a clean lettuce in fridge.' (no cool/heat wording)"
+    ],
+    "description": "True when (a) the task sentence asks to cool or heat the object before placing it (task wording uses 'cool'/'a cool'/'cold' or 'heat'/'warm'), AND (b) the starting room description lists at least 25 closed containers, i.e. the cabinets and drawers named in the room listing together number 25 or more.",
+    "examples": [
+      "a room listing 27 cabinets and 12 drawers with task 'put a cool bread in countertop.'",
+      "a room listing 20 cabinets and 8 drawers with task 'heat some bread and put it in diningtable'"
+    ],
+    "scope": "document"
+  },
+  "lf_put_a_hot_mug_task": {
+    "counterexamples": [
+      "'heat some mug and put it in coffeemachine.'",
+      "'put a cool bread in countertop.'",
+      "'put a hot apple in fridge.'"
+    ],
+    "description": "The task sentence is a heat-and-place task phrased as 'put a hot mug in/on <receptacle>' - i.e., it starts with 'put a hot mug' and requires a hot MUG to be placed. True: 'put a hot mug in coffeemachine.' False: 'heat some mug and put it in coffeemachine.' (different phrasing), 'cool some pan and put it in stoveburner.', 'put a cool bread in countertop.', 'put a hot apple in fridge.' (different object).",
+    "examples": [
+      "The starting materials end with 'Your task is to: put a hot mug in coffeemachine.'"
+    ],
+    "scope": "document"
+  }
+}

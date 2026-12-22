@@ -1,0 +1,677 @@
+{
+  "schema_version": 2,
+  "revision": 34,
+  "max_selection_attempts": 3,
+  "root_id": 0,
+  "nodes": [
+    {
+      "id": 0,
+      "conditions": [],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_cbbcdc9f27e8ef048289a9f9",
+          "lf_look_at_under_desklamp": "false",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_b094292539b44cc147c286f1",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_4a4433df8697f2753b536b60",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_9aa90c0ced69e2f48e72aec2",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_dbade3e90f0a6af8d9eabcda",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_0003f7fc5abe766fdbb8c691",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_f01e05a670e60bc9aeb6c3ee",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_d2cef20b2f9a16856e0a35d9",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_188faf356ea8aa2c28cd1060",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_75749096ccf733ceed9968b5",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_04658b6fa52df520a944b72c",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_2105e3748293c332dfd2521d",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_3caab87622215ba2209a7686",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_eb910889836ec21a9dfdff53",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_f75a326e6aa14bb367003980",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_7eed8dcf63129358eff88559",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "true"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_4e9b8265cf2a1adfa567b3a3",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_833b5da5d98860d8e8c7d1c1",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_23568ce38f926240eb6485f4",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_86e1aa365aa7d6147760320e",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_large_room_plain_find_task": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_7c8d37ca991f1789e709aec0"
+        }
+      ],
+      "children": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": 1,
+      "conditions": [
+        {
+          "field": "lf_look_at_under_desklamp",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_4c3b523134e1f642"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "task_type": [],
+          "lf_look_at_under_desklamp": "true",
+          "_context": "ctx_b418fd5d1dc31b308b1832e3",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "true",
+          "task_type": [],
+          "_context": "ctx_954f3ae96c7e534e3bc9b74d",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_look_at_under_desklamp": "true",
+          "task_type": [],
+          "_context": "ctx_b0694fc31a8a104e4a508015",
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 2,
+      "conditions": [
+        {
+          "field": "lf_clean_and_place_into_fridge",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_c6a8112cc01960cb"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "lf_clean_and_place_into_fridge": "true",
+          "_context": "ctx_904498e3ff6859ac917ff86e",
+          "lf_many_containers_cool_task": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 3,
+      "conditions": [
+        {
+          "field": "lf_many_containers_cool_task",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_4fee37eb8db5b3a9"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "task_type": [
+            "cool_place"
+          ],
+          "lf_many_containers_cool_task": "true",
+          "_context": "ctx_779a563ab0632a8cf249b49a",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_3eb367fe6caf93dad437af70",
+          "lf_hot_object_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "true",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "true",
+          "lf_put_a_hot_mug_task": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_ff5577869929a72b58ff88d7",
+          "lf_large_room_plain_find_task": "false"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 4,
+      "conditions": [
+        {
+          "field": "lf_hot_object_into_fridge",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_e41cc2f34e8905ff"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "lf_hot_object_into_fridge": "true",
+          "_context": "ctx_901821e18bb62b2d25b9f8f2",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "true"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 5,
+      "conditions": [
+        {
+          "field": "lf_heat_cool_task_20to24_containers",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_2137ee41c8b6c05e"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "lf_heat_cool_task_20to24_containers": "true",
+          "_context": "ctx_9c4b29dd7eba03290194767e",
+          "lf_put_a_hot_mug_task": "false",
+          "lf_large_room_plain_find_task": "false"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 6,
+      "conditions": [
+        {
+          "field": "lf_put_a_hot_mug_task",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_bc68d6d48a7720df"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "lf_put_a_hot_mug_task": "true",
+          "_context": "ctx_3f43562d8c1b3bfe607e5e51",
+          "lf_large_room_plain_find_task": "true"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 7,
+      "conditions": [
+        {
+          "field": "lf_large_room_plain_find_task",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_6f787411976acfc8"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "lf_large_room_plain_find_task": "true",
+          "_context": "ctx_69a00c530e29e441d27d279f"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_large_room_plain_find_task": "true",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_b4e1816dd577a1e7bcf7dad3"
+        },
+        {
+          "lf_clean_and_place_into_fridge": "false",
+          "lf_heat_cool_task_20to24_containers": "false",
+          "lf_hot_object_into_fridge": "false",
+          "lf_large_room_plain_find_task": "true",
+          "lf_look_at_under_desklamp": "false",
+          "lf_many_containers_cool_task": "false",
+          "lf_put_a_hot_mug_task": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_03d8616f4c5f28c54ea9d266"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

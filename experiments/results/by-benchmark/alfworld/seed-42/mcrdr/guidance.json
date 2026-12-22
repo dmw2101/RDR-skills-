@@ -1,0 +1,107 @@
+[
+  {
+    "anchor": "frag_7ec9ada24e5d87f1",
+    "id": "learned_4c3b523134e1f642",
+    "provenance": {
+      "round": 2,
+      "sources": [
+        "train:0002|reduced|0"
+      ]
+    },
+    "requires": [
+      "frag_28bb66f1648dfbd6",
+      "frag_222212614c89f265"
+    ],
+    "text": "1. 'look at X under the desklamp' is NOT a placement task: do not place X on the lamp's shelf or any other receptacle; there is no destination receptacle.\\n2. Carry X and issue 'use desklamp ...' while holding X. If you already placed X down, first pick it back up with 'take X from <surface>', then use the desklamp.\\n3. 'You turn on the desklamp' alone does not finish the task; only using the desklamp while holding X counts (expect an 'examine' response), so never stop on 'look'/'examine'/'help' to 'verify' it.\n"
+  },
+  {
+    "anchor": "frag_7ec9ada24e5d87f1",
+    "id": "learned_c6a8112cc01960cb",
+    "provenance": {
+      "round": 19,
+      "sources": [
+        "train:0019|reduced|0"
+      ]
+    },
+    "requires": [
+      "frag_28bb66f1648dfbd6",
+      "frag_222212614c89f265"
+    ],
+    "text": "'Put it in fridge' is a placement goal: after cleaning, place the object with 'move (object) to fridge 1'. Do NOT use 'cool (object) with fridge 1' unless the task explicitly says to cool. Only perform state changes (clean/heat/cool) that the task sentence names. Before declaring the task done, verify the object is actually inside the fridge \u2014 a 'cool' action does not place it.\n"
+  },
+  {
+    "anchor": "frag_7ec9ada24e5d87f1",
+    "id": "learned_4fee37eb8db5b3a9",
+    "provenance": {
+      "round": 23,
+      "sources": [
+        "train:0023|reduced|0"
+      ]
+    },
+    "requires": [
+      "frag_28bb66f1648dfbd6",
+      "frag_222212614c89f265"
+    ],
+    "text": "Cool/heat task in a large room with the target not visible at start:\n1. Search open surfaces FIRST (countertops, diningtable, stoves, sink, toaster, coffeemachine) - one action each and they often hold the food. Only then open containers; for a cool task do NOT check the fridge first - it is the destination, not a likely starting spot.\n2. Do not spend an action on 'close' after checking a container; go straight to the next location.\n3. As soon as the target is found: take it, cool it with the fridge, then move it to the required surface and stop searching.\n"
+  },
+  {
+    "anchor": "frag_7ec9ada24e5d87f1",
+    "id": "learned_e41cc2f34e8905ff",
+    "provenance": {
+      "round": 27,
+      "sources": [
+        "train:0027|reduced|0"
+      ]
+    },
+    "requires": [
+      "frag_28bb66f1648dfbd6",
+      "frag_222212614c89f265"
+    ],
+    "text": "1. Apply only the state change the task's adjective requires ('hot'->heat in microwave; 'cool'->cool in fridge; 'clean'->sink). For 'put a hot X in fridge', do NOT run 'cool X with fridge': it is not required and it resets the state to cold, so the 'hot' goal can never be met.\n2. Never apply any extra state change at the destination or elsewhere.\n3. If no win is reported after the final placement, re-check the goal's state (still hot?) instead of looping help/look; if a contradicting transform was applied, take the object out, redo the required transform (re-heat), then place it again.\n"
+  },
+  {
+    "anchor": "frag_7ec9ada24e5d87f1",
+    "id": "learned_2137ee41c8b6c05e",
+    "provenance": {
+      "round": 28,
+      "sources": [
+        "train:0028|reduced|0"
+      ]
+    },
+    "requires": [
+      "frag_28bb66f1648dfbd6",
+      "frag_222212614c89f265"
+    ],
+    "text": "1. Visit every open surface (countertops, stoveburners, sinkbasin, coffeemachine, toaster) and look at each BEFORE opening any closed container; take the target object immediately when visible. 2. Budget: 50 steps minus ~12 for transform+delivery leaves ~18 search locations \u2014 one-action open surfaces first, then open containers. 3. If the object is not found within the first ~18 locations, abandon exhaustive container searching and finish with the remaining unchecked open surfaces; do not let the transform step go unscheduled.\n"
+  },
+  {
+    "anchor": "frag_04698c56e0d6ecbd",
+    "id": "learned_bc68d6d48a7720df",
+    "provenance": {
+      "round": 30,
+      "sources": [
+        "train:0030|reduced|0"
+      ]
+    },
+    "requires": [
+      "frag_28bb66f1648dfbd6",
+      "frag_46085c04e77c9421"
+    ],
+    "text": "Object types must match the goal word exactly: a cup is not a mug, a bowl is not a plate. If you see a similar-but-different type, do not grab it; keep checking every surface and closed container for the exact type. If you are at the destination holding the object and no put/move action to the destination is listed, the destination rejects this object's type: put the object down, go find the exact required object, and never repeat the rejected placement or emit empty actions.\n"
+  },
+  {
+    "anchor": "frag_04698c56e0d6ecbd",
+    "id": "learned_6f787411976acfc8",
+    "provenance": {
+      "round": 34,
+      "sources": [
+        "train:0034|reduced|0"
+      ]
+    },
+    "requires": [
+      "frag_28bb66f1648dfbd6",
+      "frag_46085c04e77c9421"
+    ],
+    "text": "1. Visit every open surface (dresser, shelves, table, countertop, bed, garbagecan) with one 'go to' action each BEFORE opening any closed container; take the target(s) as soon as visible. 2. Never spend an action 'close'-ing a checked drawer/cabinet - move straight to the next location; searching 10+ drawers with go+open+close burns ~30 of the 50 steps. 3. You can carry only one item at a time: after taking the first of two, go straight to the target drawer, open it, 'move' the item in, then return for the second; do not try to take a second item while holding the first.\n"
+  }
+]

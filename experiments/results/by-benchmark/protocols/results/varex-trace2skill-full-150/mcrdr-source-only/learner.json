@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "learn-jev-rootonly150-no-candidate-reruns",
+  "skill_dir": "$REPO/skills/pdf",
+  "condition": "reduced",
+  "output_dir": "$REPO/experiments/results/varex-trace2skill-full-150/mcrdr-source-only/learning",
+  "hooks": {
+    "factory": "trace_learner.benchmarks.varex:VarexHooks"
+  },
+  "cornerstones_per_episode": 6,
+  "verifier": {
+    "model": {
+      "factory": "skill_agent.models:SwitchingClient",
+      "options": {
+        "base_url": "http://127.0.0.1:8001/v1",
+        "model": "qwen3.8-27b-int4",
+        "api_key_env": null,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "max_tokens": 8192,
+        "seed": 42,
+        "timeout": 1800,
+        "peers": [
+          "http://127.0.0.1:8000/v1"
+        ]
+      }
+    },
+    "max_calls": 30,
+    "timeout_seconds": 1800,
+    "concurrency": 1,
+    "passing_examples": true
+  },
+  "judge": {
+    "model": {
+      "factory": "skill_agent.jev:JevClient",
+      "options": {
+        "model": "jev-1.14.0"
+      }
+    }
+  },
+  "merge": {
+    "model": {
+      "factory": "skill_agent.models:SwitchingClient",
+      "options": {
+        "base_url": "http://127.0.0.1:8001/v1",
+        "model": "qwen3.8-27b-int4",
+        "api_key_env": null,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "max_tokens": 8192,
+        "seed": 42,
+        "timeout": 1800,
+        "peers": [
+          "http://127.0.0.1:8000/v1"
+        ]
+      }
+    }
+  },
+  "validation": {
+    "enabled": false,
+    "service_url": "http://127.0.0.1:18766",
+    "store": "$REPO/experiments/snapshots",
+    "replicates": 1,
+    "changed_successes": "rerun",
+    "protected_limit": 3,
+    "max_calls": 30,
+    "timeout_seconds": 1800,
+    "judge_model": {
+      "factory": "skill_agent.jev:JevClient",
+      "options": {
+        "model": "jev-1.14.0"
+      }
+    },
+    "check_prior_successes": false
+  },
+  "mode": "incremental",
+  "batch_size": 1,
+  "base_tree": "root_only",
+  "run_config": "$REPO/experiments/results/varex-trace2skill-full-150/mcrdr-source-only/worker.json"
+}

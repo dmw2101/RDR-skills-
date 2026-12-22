@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "alfworld-trace2skill",
+  "skill_dir": "$REPO/skills/alfworld",
+  "condition": "reduced",
+  "output_dir": "$REPO/experiments/alfworld/paired-s42/trace2skill/learning",
+  "hooks": {
+    "factory": "alfbench:Hooks"
+  },
+  "cornerstones_per_episode": 6,
+  "verifier": {
+    "model": {
+      "factory": "skill_agent.models:SwitchingClient",
+      "options": {
+        "base_url": "http://127.0.0.1:8001/v1",
+        "model": "qwen3.8-27b-int4",
+        "api_key_env": null,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "max_tokens": 8192,
+        "seed": 42,
+        "timeout": 1800,
+        "peers": [
+          "http://127.0.0.1:8000/v1"
+        ],
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      }
+    },
+    "max_calls": 30,
+    "timeout_seconds": 1800,
+    "concurrency": 1,
+    "passing_examples": true
+  },
+  "judge": {
+    "model": {
+      "factory": "skill_agent.models:SwitchingClient",
+      "options": {
+        "base_url": "http://127.0.0.1:8000/v1",
+        "model": "qwen3.5-4b",
+        "api_key_env": null,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "max_tokens": 8192,
+        "seed": 42,
+        "timeout": 600,
+        "peers": [
+          "http://127.0.0.1:8001/v1"
+        ]
+      }
+    }
+  },
+  "merge": {
+    "model": {
+      "factory": "skill_agent.models:SwitchingClient",
+      "options": {
+        "base_url": "http://127.0.0.1:8001/v1",
+        "model": "qwen3.8-27b-int4",
+        "api_key_env": null,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "max_tokens": 64000,
+        "seed": 42,
+        "timeout": 4500,
+        "peers": [
+          "http://127.0.0.1:8000/v1"
+        ],
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      }
+    }
+  },
+  "validation": {
+    "enabled": false,
+    "service_url": "http://127.0.0.1:8766",
+    "store": "$REPO/experiments/snapshots",
+    "replicates": 1,
+    "changed_successes": "rerun",
+    "protected_limit": 0,
+    "max_calls": 20,
+    "timeout_seconds": 1800,
+    "check_prior_successes": false,
+    "judge_model": {
+      "factory": "skill_agent.models:SwitchingClient",
+      "options": {
+        "base_url": "http://127.0.0.1:8000/v1",
+        "model": "qwen3.5-4b",
+        "api_key_env": null,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "max_tokens": 8192,
+        "seed": 42,
+        "timeout": 600,
+        "peers": [
+          "http://127.0.0.1:8001/v1"
+        ]
+      }
+    }
+  },
+  "mode": "incremental",
+  "batch_size": 1,
+  "base_tree": "root_only",
+  "run_config": "$REPO/experiments/alfworld/paired-s42/worker.json"
+}

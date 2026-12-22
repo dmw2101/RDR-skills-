@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "model": {
+    "factory": "skill_agent.models:SwitchingClient",
+    "options": {
+      "base_url": "http://127.0.0.1:8000/v1",
+      "model": "qwen3.5-4b",
+      "api_key_env": null,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5,
+      "max_tokens": 512,
+      "seed": 42,
+      "timeout": 900,
+      "peers": [
+        "http://127.0.0.1:8001/v1"
+      ],
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "benchmark": {
+    "factory": "alfbench:Adapter",
+    "options": {}
+  },
+  "skill": {
+    "id": "alfworld",
+    "full_markdown": "$REPO/skills/alfworld/initial.md",
+    "receipt": "$REPO/experiments/alfworld/paired-s42/root-receipt.json"
+  },
+  "run": {
+    "split": "dev",
+    "limit": null,
+    "replicates": 1,
+    "concurrency": 1,
+    "max_calls": 50,
+    "timeout_seconds": 1800,
+    "skill_loading": "initial",
+    "output_dir": "$REPO/experiments/alfworld/paired-s42/worker",
+    "conditions": [
+      "reduced"
+    ],
+    "task_ids": [
+      "train:0000",
+      "train:0001",
+      "train:0002",
+      "train:0003",
+      "train:0004",
+      "train:0005",
+      "train:0006",
+      "train:0007",
+      "train:0008",
+      "train:0009",
+      "train:0010",
+      "train:0011",
+      "train:0012",
+      "train:0013",
+      "train:0014",
+      "train:0015",
+      "train:0016",
+      "train:0017",
+      "train:0018",
+      "train:0019",
+      "train:0020",
+      "train:0021",
+      "train:0022",
+      "train:0023",
+      "train:0024",
+      "train:0025",
+      "train:0026",
+      "train:0027",
+      "train:0028",
+      "train:0029",
+      "train:0030",
+      "train:0031",
+      "train:0032",
+      "train:0033",
+      "train:0034",
+      "train:0035",
+      "train:0036",
+      "train:0037",
+      "train:0038"
+    ]
+  }
+}

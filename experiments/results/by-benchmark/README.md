@@ -32,3 +32,7 @@ For the second scoring pass, we recalculated copies of every saved workbook usin
 - The CSV reports accuracy as a fraction. A blank metric means it was omitted or does not apply. The VAREX subsets partition the 149 documents.
 - VAREX logged totals include the final training recheck. SpreadsheetBench totals exclude evaluation and include 71 h 51 min 23 s for MCRDR and 75 h 00 min 54 s for Trace2Skill. The latter combines the initial attempt and merge recovery, excluding idle time between launches. Component rows overlap the totals.
 - The GPU archive at this same path links to original score files, logs, skills, workbooks and generated trees. See `node-index.md` there for navigation. Git contains compact tables, version identifiers and the rescoring script. Raw predictions, workbooks, licensed materials and logs remain on the node.
+
+## Experiment records
+
+[Run settings and scripts](protocols/README.md) · [ALFWorld learning and incomplete held-out snapshot](alfworld/seed-42/README.md)
