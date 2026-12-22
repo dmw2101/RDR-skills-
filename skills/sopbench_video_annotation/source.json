@@ -1,0 +1,34 @@
+{
+  "id": "sopbench_video_annotation",
+  "benchmark": "Amazon SOP-Bench video_annotation",
+  "paper": "https://arxiv.org/abs/2506.08119",
+  "source_repository": "https://github.com/amazon-science/SOP-Bench.git",
+  "source_commit": "f6d43858b94cf439854038101bce0eecd3e16eae",
+  "license": "CC BY-NC 4.0 plus domain-specific distribution/access-control conditions",
+  "import_note": "Original SOP, copied without rewriting. The initial.md and references review copies are local-only and Git-ignored. The upstream domain notice requests access-controlled storage and restricts redistribution/model training. Do not publish these copies automatically; retain the upstream notices and review the conditions before reuse.",
+  "redistribution": "local-only review copy",
+  "initial_sha256": "6f4806b7abfe619eef41a8dc86ed1f9bd0e7d93330c87761e1231f534978f0a0",
+  "initial_words": 3442,
+  "original_files": {
+    "references/tools.json": {
+      "source_path": "src/amazon_sop_bench/benchmarks/data/video_annotation/toolspecs.json",
+      "sha256": "15529e8ad4eacdc2326df4a15cabc1a1e9406ac25bb30ea15df7839cdc012c4b"
+    },
+    "references/disclaimer.txt": {
+      "source_path": "src/amazon_sop_bench/benchmarks/data/video_annotation/disclaimer.txt",
+      "sha256": "a5e0ad5045c375d38fd396bba273085bd50c7ef860c7304c6ae703805d6fb546"
+    },
+    "LICENSE.txt": {
+      "source_path": "LICENSE",
+      "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+    },
+    "DOMAIN_LICENSE.md": {
+      "source_path": "src/amazon_sop_bench/benchmarks/data/video_annotation/LICENSE.md",
+      "sha256": "afe583de9852c18d28f05dded3cf2c547e5664f187f203fd6caba6a249746622"
+    },
+    "initial.md": {
+      "source_path": "src/amazon_sop_bench/benchmarks/data/video_annotation/sop.txt",
+      "sha256": "6f4806b7abfe619eef41a8dc86ed1f9bd0e7d93330c87761e1231f534978f0a0"
+    }
+  }
+}

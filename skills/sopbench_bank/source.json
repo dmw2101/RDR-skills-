@@ -1,0 +1,34 @@
+{
+  "id": "sopbench_bank",
+  "benchmark": "SOPBench Bank (Li et al.)",
+  "paper": "https://arxiv.org/abs/2503.08669",
+  "source_repository": "https://github.com/Leezekun/SOPBench.git",
+  "source_commit": "8790ed7406acbd22270f90bd1c4038de3fc5db8f",
+  "license": "CC BY 4.0 data; MIT code/documentation",
+  "import_note": "Original bank system prompt, copied without rewriting. AND/OR/ordered prerequisites for bank actions. The reference and tool schema are supporting material, not additions to initial.md.",
+  "redistribution": "retain upstream license and attribution",
+  "initial_sha256": "c134ec25040720100db76e262f910692e75c500734c4202fc3ef27c236f826fd",
+  "initial_words": 1654,
+  "original_files": {
+    "references/bank.md": {
+      "source_path": "reference/domains/bank.md",
+      "sha256": "b086384d4e93d73343819942f655d82b242965ba378ffbd8a01ce345fe15da59"
+    },
+    "references/tools.json": {
+      "source_path": "reference/schemas/bank_tools.json",
+      "sha256": "4390250ec7d6a35f45608db0612a54de962739f6af87384776b70d391c8cc4be"
+    },
+    "LICENSE.txt": {
+      "source_path": "LICENSE",
+      "sha256": "1737b1890f45842644cb98c96cd07684ce93c36909bfc6ea486dd09197f21196"
+    },
+    "DATA_LICENSE.txt": {
+      "source_path": "DATA_LICENSE",
+      "sha256": "54755c216108619ae1d1cd1d6a84562679811488d2a61133c76efe1c641f21dd"
+    },
+    "initial.md": {
+      "source_path": "reference/prompts/bank_system_prompt.md",
+      "sha256": "c134ec25040720100db76e262f910692e75c500734c4202fc3ef27c236f826fd"
+    }
+  }
+}

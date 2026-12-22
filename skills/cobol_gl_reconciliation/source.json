@@ -1,0 +1,42 @@
+{
+  "id": "cobol_gl_reconciliation",
+  "benchmark": "SkillsBench tasks-extra/cobol-gl-batch-reconcile",
+  "paper": "https://arxiv.org/abs/2602.12670",
+  "source_repository": "https://github.com/benchflow-ai/skillsbench.git",
+  "source_commit": "f860ecf02ef53412a030f8661c83d644b739ff01",
+  "license": "Apache-2.0",
+  "import_note": "The six original SKILL.md files are preserved under procedures/. initial.md concatenates those files, with source headings, for inspection; it is not an upstream monolithic skill. Only one extra task is associated with this bundle, not the paper's standard benchmark suite. No oracle solution or verifier answers are imported.",
+  "redistribution": "retain upstream license and attribution",
+  "initial_sha256": "5a4754ae65e8e672557ff49900dd86291c02ec54f631107bc5c633ee7bc13f00",
+  "initial_words": 3709,
+  "original_files": {
+    "LICENSE.txt": {
+      "source_path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "procedures/comp3-packed-decimal/SKILL.md": {
+      "source_path": "tasks-extra/cobol-gl-batch-reconcile/environment/skills/comp3-packed-decimal/SKILL.md",
+      "sha256": "729203ed00474b6cc83bdda6507561b3dae1e5be6108a73521b44dc9d2d02716"
+    },
+    "procedures/ebcdic-overpunch-decoding/SKILL.md": {
+      "source_path": "tasks-extra/cobol-gl-batch-reconcile/environment/skills/ebcdic-overpunch-decoding/SKILL.md",
+      "sha256": "c280003fea282ad4dcfbeb33ec0bebb6dc4873f2281a8278fcd4f2042876cb3d"
+    },
+    "procedures/gl-posting-codes/SKILL.md": {
+      "source_path": "tasks-extra/cobol-gl-batch-reconcile/environment/skills/gl-posting-codes/SKILL.md",
+      "sha256": "ea568f58e27bd1aa479945b4fadaa7b07b92478aa2e4b6d1542c10ebbce72293"
+    },
+    "procedures/gnucobol-mainframe-batch/SKILL.md": {
+      "source_path": "tasks-extra/cobol-gl-batch-reconcile/environment/skills/gnucobol-mainframe-batch/SKILL.md",
+      "sha256": "9c36434ae13704a011ff4e6120904e1f638449aea3664a7b9dc7105ba2358613"
+    },
+    "procedures/paired-reversal-cancellation/SKILL.md": {
+      "source_path": "tasks-extra/cobol-gl-batch-reconcile/environment/skills/paired-reversal-cancellation/SKILL.md",
+      "sha256": "dc2a219c6cc747c7167762ed0f0f0294822737f9c1a7a757b44ba56c6392e557"
+    },
+    "procedures/triangulated-fx-rates/SKILL.md": {
+      "source_path": "tasks-extra/cobol-gl-batch-reconcile/environment/skills/triangulated-fx-rates/SKILL.md",
+      "sha256": "5a5938bf0b342a3ea8c403cabc09a1b89bbbc76044160e697233488cd57d90ce"
+    }
+  }
+}

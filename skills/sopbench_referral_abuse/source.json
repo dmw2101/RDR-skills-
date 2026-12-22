@@ -1,0 +1,26 @@
+{
+  "id": "sopbench_referral_abuse",
+  "benchmark": "Amazon SOP-Bench referral_abuse_detection_v2",
+  "paper": "https://arxiv.org/abs/2506.08119",
+  "source_repository": "https://github.com/amazon-science/SOP-Bench.git",
+  "source_commit": "f6d43858b94cf439854038101bce0eecd3e16eae",
+  "license": "CC BY-NC 4.0",
+  "import_note": "Original v2 SOP, copied without rewriting. Referral-abuse investigation, risk thresholds, violation history, and enforcement. Noncommercial research/evaluation use; preserve attribution. This exact repository version is not asserted to match the paper's reported evaluation.",
+  "redistribution": "retain upstream license and attribution",
+  "initial_sha256": "3fe50a576532071eecb08532fc4e850407bff3b96f9599ec34c55396c08afd0b",
+  "initial_words": 1503,
+  "original_files": {
+    "references/tools.json": {
+      "source_path": "src/amazon_sop_bench/benchmarks/data/referral_abuse_detection_v2/toolspecs.json",
+      "sha256": "0f48801f7bf1614bb5f7dbe4d83b09356558490e0e31f0d5d4e261d1329aa3ce"
+    },
+    "LICENSE.txt": {
+      "source_path": "LICENSE",
+      "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+    },
+    "initial.md": {
+      "source_path": "src/amazon_sop_bench/benchmarks/data/referral_abuse_detection_v2/sop.txt",
+      "sha256": "3fe50a576532071eecb08532fc4e850407bff3b96f9599ec34c55396c08afd0b"
+    }
+  }
+}
