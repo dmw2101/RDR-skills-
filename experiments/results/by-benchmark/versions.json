@@ -1,0 +1,47 @@
+{
+  "harness_commit": "6e20a7ceac302bce79f625900ef5cd31f07986d7",
+  "benchmarks": {
+    "VAREX": {
+      "tree_version": 147,
+      "nodes": 23,
+      "tree_sha256": "25b3fb804f9de0eab5cbf0a2091b44f91a049bc6c333bb600303f6ce4766e89f",
+      "trace2skill_skill_md_sha256": "08a23766a7a5b7d964c78c3255f47b78e371ff852a7bc86184d249fa58341b7f",
+      "scoring": {
+        "mcrdr": {
+          "revision": "3cce9c18530748cfc843f38c02e2f43e0694d167",
+          "result_sha256": "4e25518cc468f1d270b53521102d19e4669d3251d985791a5f927428e5866772"
+        },
+        "trace2skill": {
+          "revision": "3cce9c18530748cfc843f38c02e2f43e0694d167",
+          "result_sha256": "0d2b7d09df80b9ff6bfea0410834594750b2e51f3fe0d781923b03c59ba64172"
+        }
+      }
+    },
+    "SpreadsheetBench": {
+      "tree_version": 157,
+      "nodes": 76,
+      "tree_sha256": "17709b2456b5caa59968cacf6ed944463df1a6d9be3f56a7ea7ed7ddb0b66da4",
+      "trace2skill_skill_md_sha256": "8f16311107d15309f2e29fd6aa455b46f600371fe404279e56640ebf98fa7a14",
+      "scoring": {
+        "mcrdr": {
+          "revision": "49b73a94775fb489063f60ca1865e3a650079a79",
+          "result_sha256": "faca77803cd242e4a8407ffbdc50a6d47cbd1cc74adf26ab11ecc6fc47e0fc47",
+          "recalculated_result_sha256": "b266a06f2d05f43dd71d1f227b056db8d6e16c52096f82d128540ce175fd577b"
+        },
+        "trace2skill": {
+          "revision": "49b73a94775fb489063f60ca1865e3a650079a79",
+          "result_sha256": "82afa79359abe0ffa7e4801c9900d8914b1ea0257fd6c4f59256a674dd3b3125",
+          "recalculated_result_sha256": "10d1c9fbe731b6e8d5e85d5b96245452469939ba7ef065ce5d54cc9b4bb7859f"
+        }
+      },
+      "recalculation": {
+        "libreoffice": "LibreOffice 7.3.7.2 30(Build:2)",
+        "recalc_sha256": "26a130298765fb6b188892bdca8c3c82939199275cbc8d5f934e098e0790daf6",
+        "scorer": "4ae77cee8df01d1f34684fceab972810d696886533d33be2e89373de6b4d3de3",
+        "parallel_pairs": 4,
+        "script_sha256": "7069a9f1dd4184dba77d98713ba049c7a22bb64cb8dd4a912220610a36af9699",
+        "git_script_lf_sha256": "29a2c8c9a9a3b2680125ce4cac65e6adab7e699a543c6a6e21a69eb40dfed9ec"
+      }
+    }
+  }
+}

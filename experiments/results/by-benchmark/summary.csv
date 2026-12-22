@@ -1,0 +1,17 @@
+benchmark,phase,split,seed,method,fully_correct,total,accuracy,unanswered,normalized_field_em
+VAREX,evaluation,all_149,43,mcrdr,127,149,0.85234899,1,0.96728559
+VAREX,evaluation,all_149,43,trace2skill,121,149,0.81208054,4,0.92926614
+VAREX,evaluation,dev_30,43,mcrdr,25,30,0.83333333,0,0.98113208
+VAREX,evaluation,dev_30,43,trace2skill,20,30,0.66666667,1,0.9245283
+VAREX,evaluation,remaining_119,43,mcrdr,102,119,0.85714286,1,0.9630485
+VAREX,evaluation,remaining_119,43,trace2skill,101,119,0.8487395,3,0.93071594
+VAREX,learning,train_150,42,mcrdr_online,125,150,0.83333333,,
+VAREX,learning,train_150,42,frozen_base,95,150,0.63333333,,
+VAREX,training_recheck,train_150,42,mcrdr_final,132,150,0.88,,
+VAREX,training_recheck,train_150,42,trace2skill_fallback,108,150,0.72,,
+SpreadsheetBench,learning,train_200,42,mcrdr_online,82,200,0.41,,
+SpreadsheetBench,learning,train_200,42,frozen_base,67,200,0.335,,
+SpreadsheetBench,original,heldout_200,42,mcrdr,52,200,0.26,11,
+SpreadsheetBench,original,heldout_200,42,trace2skill,63,200,0.315,15,
+SpreadsheetBench,recalculated,heldout_200,42,mcrdr,63,200,0.315,11,
+SpreadsheetBench,recalculated,heldout_200,42,trace2skill,63,200,0.315,15,

@@ -1,0 +1,9 @@
+benchmark,method,interval,seconds,includes_training_recheck
+VAREX,mcrdr,logged_total_after_queue,44423,yes
+VAREX,trace2skill,logged_total_with_retries,53509.648,yes
+VAREX,mcrdr,training_recheck_only,11589,yes
+VAREX,trace2skill,training_recheck_only,11056.836,yes
+SpreadsheetBench,mcrdr,learning_total,258683,no
+SpreadsheetBench,trace2skill,learning_total_with_merge_recovery,270054,no
+SpreadsheetBench,trace2skill,initial_attempt_to_fallback,259594,no
+SpreadsheetBench,trace2skill,merge_recovery_only,10460,no

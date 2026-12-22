@@ -1,0 +1,41 @@
+{
+  "mcrdr": {
+    "counts": {
+      "failed_both_times": 137,
+      "retained": 52,
+      "gained": 11
+    },
+    "official": {
+      "condition": "reduced",
+      "replicate": 0,
+      "instances": 200,
+      "fully_correct_instances": 63,
+      "instance_accuracy": 0.315,
+      "completed": 125,
+      "answered_with_workbook": 189,
+      "unanswered_or_unscorable": 11
+    }
+  },
+  "trace2skill": {
+    "counts": {
+      "failed_both_times": 137,
+      "retained": 63
+    },
+    "official": {
+      "condition": "reduced",
+      "replicate": 0,
+      "instances": 200,
+      "fully_correct_instances": 63,
+      "instance_accuracy": 0.315,
+      "completed": 129,
+      "answered_with_workbook": 185,
+      "unanswered_or_unscorable": 15
+    }
+  },
+  "paired": {
+    "neither": 111,
+    "trace2skill": 26,
+    "mcrdr": 26,
+    "both": 37
+  }
+}
