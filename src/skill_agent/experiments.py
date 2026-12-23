@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 from . import __version__
 from .storage import read_json, write_json
-from .contracts import fingerprint, source_fingerprint
+from .contracts import EnvironmentFault, fingerprint, source_fingerprint
 from .resolvers import StaticSkillResolver
 from .runtime import (ModelInitiatedSkillPolicy, NoSkillPolicy, OnceSkillPolicy, PreloadedSkillPolicy,
                       RollingSkillPolicy, SessionContext, run_episode)
@@ -318,6 +318,8 @@ async def run_experiment(config, *, resume=False):
                     outcome = asdict(result)
                     outcome["setup_seconds"] = setup_seconds
                     outcome["seconds"] = time.monotonic() - started
+                except EnvironmentFault:
+                    raise  # Decision H6: nothing is recorded, so a resumed run repeats this task.
                 except Exception as exc:
                     outcome = {"status": "setup_failed", "prediction": None,
                                "error": f"{type(exc).__name__}: {exc}", "events": context.events if context else [],

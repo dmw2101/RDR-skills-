@@ -72,5 +72,9 @@ class ResolvedSkill:
         return asdict(self)
 
 
+class EnvironmentFault(RuntimeError):
+    """The machine, not the worker, is broken: stop the run instead of scoring the task (decision H6)."""
+
+
 class SkillResolver(Protocol):
     async def resolve(self, request: ResolveSkillRequest) -> ResolvedSkill: ...

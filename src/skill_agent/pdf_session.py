@@ -194,6 +194,9 @@ class ShellTool:
         if self.session.stable_shell_metadata and os.name != "nt":
             # GNU ls uses this literal in place of variable file timestamps.
             environment.update(TIME_STYLE="+[file time]", TZ="UTC")
+        home = getattr(self.session, "home", None)  # Decision H6.
+        if home is not None:
+            environment = home.apply(environment)
         try:
             code, text = await process(
                 *shell, command, cwd=self.session.directory, env=environment,
@@ -206,6 +209,9 @@ class ShellTool:
             return {"exit_code": None, "output": start + (
                 f"\n\n[Command stopped: it printed more than {self.session.output_limit:,} bytes. Only the "
                 f"start is shown. Save long output to a file and read parts of it with head, tail or grep.]")}
+        finally:
+            if home is not None:
+                home.stop_leftovers()
         return {"exit_code": code, "output": cut_output(self.session.shell_observation(text),
                                                        self.session.observation_chars)}
 

@@ -67,7 +67,7 @@ class Adapter:
     def tasks(self, split, limit=None):
         return [{"id": name, "task": text} for name, text in TASKS.items()][:limit]
 
-    async def open_session(self, task):
+    async def open_session(self, task, **_):
         return Session(task)
 
     def judge_materials(self, task):

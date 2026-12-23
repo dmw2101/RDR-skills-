@@ -254,7 +254,7 @@ class TinyVarex:
     def tasks(self, split, limit=None):
         return [{"id": doc, "task": TASK} for doc in ("a", "b")][:limit]
 
-    async def open_session(self, task):
+    async def open_session(self, task, **_):
         return TinySession()
 
     def score(self, records, output_dir):

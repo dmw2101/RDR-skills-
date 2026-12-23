@@ -5,6 +5,7 @@ from importlib.resources import files
 
 from pydantic import ValidationError
 
+from skill_agent.contracts import EnvironmentFault
 from skill_agent.learned_features import document_context, judge_context
 from skill_agent.runtime import NoSkillPolicy, run_episode
 
@@ -61,7 +62,7 @@ class _Tool:
     async def execute(self, arguments):
         try:
             result = await self.run(arguments)
-        except (ValueError, KeyError):
+        except (ValueError, KeyError, EnvironmentFault):
             raise
         except Exception as exc:  # Report tool failures to the verifier instead of aborting.
             raise ValueError(f"{type(exc).__name__}: {exc}") from exc

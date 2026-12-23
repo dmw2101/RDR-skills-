@@ -15,6 +15,7 @@ from pathlib import Path
 
 from ..contracts import fingerprint
 from ..pdf_session import OBSERVATION_CHARS, OutputLimitError, ShellTool, python_path
+from ..private_home import libreoffice_available, open_private_home
 from ..storage import write_json
 
 
@@ -93,7 +94,8 @@ class SpreadsheetSession:
 
     def __init__(self, *, task, input_path, artifact_path, artifact_relpath,
                  python_executable, command_timeout=120, output_limit=128_000,
-                 observation_chars=OBSERVATION_CHARS, stable_shell_metadata=True):
+                 observation_chars=OBSERVATION_CHARS, stable_shell_metadata=True, recalc_path=None):
+        self.recalc_path, self.home = recalc_path, None
         self.task, self.input_path = task, Path(input_path)
         self.artifact_path = Path(artifact_path) if artifact_path else None
         self.artifact_relpath = artifact_relpath
@@ -117,6 +119,8 @@ class SpreadsheetSession:
         self.directory = Path(self.temporary.name)
         try:
             shutil.copyfile(self.input_path, self.directory / "input.xlsx")
+            if self.recalc_path is not None:
+                self.home = await open_private_home(self.python_executable, self.recalc_path)
             return self
         except BaseException:
             await self.close()
@@ -138,7 +142,11 @@ class SpreadsheetSession:
                 shutil.copyfile(source, target)
 
     def shell_observation(self, text):
-        return text.replace(str(self.directory), ".") if self.stable_shell_metadata else text
+        if not self.stable_shell_metadata:
+            return text
+        if self.home is not None:
+            text = text.replace(str(self.home.path), "~")
+        return text.replace(str(self.directory), ".")
 
     async def collect(self):
         if self.directory is None:
@@ -161,9 +169,14 @@ class SpreadsheetSession:
         }
 
     async def close(self):
-        if self.temporary is not None:
-            self.temporary.cleanup()
-            self.temporary = self.directory = None
+        try:
+            if self.home is not None:
+                self.home.close()
+        finally:
+            self.home = None
+            if self.temporary is not None:
+                self.temporary.cleanup()
+                self.temporary = self.directory = None
 
 
 class SpreadsheetBenchAdapter:
@@ -259,6 +272,9 @@ class SpreadsheetBenchAdapter:
                     "spreadsheet" / task["id"] / entry["output_filename"])
         return Path(output_root).resolve() / relative, relative.as_posix()
 
+    def _isolates_libreoffice(self):
+        return libreoffice_available() and self.recalc_path.is_file()
+
     async def prepare_runtime(self):
         try:
             libreoffice = subprocess.check_output(
@@ -274,6 +290,7 @@ class SpreadsheetBenchAdapter:
             "openpyxl": _version("openpyxl"),
             "pandas": _version("pandas"),
             "libreoffice": libreoffice,
+            "libreoffice_isolation": "private-home-v1" if self._isolates_libreoffice() else None,
             "command_timeout_seconds": self.command_timeout,
             "output_limit_bytes": self.output_limit,
             "observation_chars": self.observation_chars,
@@ -326,6 +343,7 @@ class SpreadsheetBenchAdapter:
             artifact_relpath=artifact_relpath, python_executable=self.python_executable,
             command_timeout=self.command_timeout, output_limit=self.output_limit,
             observation_chars=observation_chars, stable_shell_metadata=self.stable_shell_metadata,
+            recalc_path=self.recalc_path if self._isolates_libreoffice() else None,
         ).start()
 
     async def open_inspection(self, task):

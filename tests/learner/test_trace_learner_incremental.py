@@ -77,7 +77,7 @@ class Adapter:
     def tasks(self, split, limit=None):
         return [{"id": name, "task": TASK} for name in ORDER][:limit]
 
-    async def open_session(self, task):
+    async def open_session(self, task, **_):
         return Session(task)
 
     def judge_materials(self, task):
@@ -552,7 +552,7 @@ class IncrementalTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("- document names:", BroadThenNarrowVerifier.prompts[1])  # The clash is named.
             self.assertEqual((state["round"], learner.rounds()["1"]["accepted"]), (2, [1]))
             selection = read_json(learner.round_dir(1) / "validation" / "c1" / "selection.json")
-            self.assertEqual(selection, {"fixed": ["forms_a"], "protected": ["names"], "impact_based": False,
+            self.assertEqual(selection, {"fixed": ["forms_a"], "protected": ["names"], "impact_based": False, "check_prior_successes": True,
                                          "changed_documents": [], "mode": "reject"})
             self.assertEqual(len(list((learner.round_dir(1) / "diagnoses").glob("*.retry.json"))), 1)
             log = (learner.round_dir(1) / "rules.md").read_text(encoding="utf-8")

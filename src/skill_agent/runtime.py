@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from .contracts import ResolveSkillRequest, fingerprint, source_fingerprint
+from .contracts import EnvironmentFault, ResolveSkillRequest, fingerprint, source_fingerprint
 
 
 SKILL_REQUEST_INSTRUCTIONS = (
@@ -442,6 +442,8 @@ async def run_episode(*, model, session, skill_context, system_prompt, policy=No
 
     try:
         await asyncio.wait_for(loop(), timeout=timeout_seconds)
+    except EnvironmentFault:
+        raise
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
         status = "budget_exhausted" if isinstance(exc, TimeoutError) else "failed"
@@ -453,6 +455,8 @@ async def run_episode(*, model, session, skill_context, system_prompt, policy=No
     finally:
         try:
             await session.close()
+        except EnvironmentFault:
+            raise
         except Exception as exc:
             status, error = "failed", f"cleanup failed: {type(exc).__name__}: {exc}"
     return EpisodeResult(status, prediction, error, events, time.monotonic() - started)

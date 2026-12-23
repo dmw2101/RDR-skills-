@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from rdr_service.server import make_server
-from skill_agent.contracts import ResolvedSkill, fingerprint, source_fingerprint
+from skill_agent.contracts import EnvironmentFault, ResolvedSkill, fingerprint, source_fingerprint
 from skill_agent.experiments import (episode_filename, inspect_skill_requests, load_config, paired_bootstrap, rename_episode_files,
                                      run_experiment, summarize, usage_summary)
 from skill_agent.models import ModelResponse
@@ -65,7 +65,7 @@ class TinyAdapter:
     def tasks(self, split, limit=None):
         return [{"id": name, "task": "do the task"} for name in ("a", "b")][:limit]
 
-    async def open_session(self, task):
+    async def open_session(self, task, **_):
         TinySession.active += 1
         TinySession.peak = max(TinySession.peak, TinySession.active)
         return TinySession()
@@ -75,6 +75,15 @@ class TinyAdapter:
             {"task_id": r["task_id"], "condition": r["condition"], "replicate": r["replicate"],
              "metric": "success", "numerator": int(r["status"] == "completed"), "denominator": 1}
             for r in records]}
+
+
+class BrokenMachineAdapter(TinyAdapter):
+    broken = True
+
+    async def open_session(self, task, **_):
+        if BrokenMachineAdapter.broken and task["id"] == "b":
+            raise EnvironmentFault("LibreOffice did not save")
+        return await super().open_session(task, **_)
 
 
 class ExperimentTests(unittest.IsolatedAsyncioTestCase):
@@ -107,6 +116,20 @@ class ExperimentTests(unittest.IsolatedAsyncioTestCase):
                     "replicates": 1, "concurrency": 2, "max_calls": 3, "timeout_seconds": 10}}
         TinyModel.calls = TinySession.active = TinySession.peak = TinySession.closed = 0
         TinySession.received = []
+
+    async def test_a_broken_machine_stops_the_run_and_resume_repeats_only_that_task(self):
+        # Decision H6: the task is not recorded as a failure of the worker.
+        self.config["benchmark"]["factory"] = f"{__name__}:BrokenMachineAdapter"
+        self.config["run"].update(conditions=["none"], concurrency=1)
+        BrokenMachineAdapter.broken = True
+        with self.assertRaises(EnvironmentFault):
+            await run_experiment(self.config)
+        episodes = self.root / "run/episodes"
+        self.assertEqual([read_json(p)["task_id"] for p in episodes.glob("*.json")], ["a"])
+        BrokenMachineAdapter.broken = False
+        await run_experiment(self.config, resume=True)
+        self.assertEqual({read_json(p)["status"] for p in episodes.glob("*.json")}, {"completed"})
+        self.assertEqual(TinyModel.calls, 2)
 
     async def test_skill_files_reach_every_skill_arm_but_not_none(self):
         (self.root / "forms.md").write_text("forms guide")

@@ -442,6 +442,15 @@ These apply to every arm alike (no skill, full skill, preloaded skill, tree arms
 - **Detail:** learning runs, the checker's reruns and test runs all go through the same policy, so rules are learned and tested under the wrapping they are shown with. The `dev30-v3-rootbase` result of 17 Nov used the old wrapping.
 - **Status:** written 2026-11-17, not yet run on the GPU.
 
+### H6. Each spreadsheet task has its own home folder and leaves nothing running
+- **Decision:** every SpreadsheetBench working folder, the worker's and the inspector's, gets a temporary home folder, so LibreOffice's profile, macros and lock are never shared. After every command, and at the end of the task, whatever that task left running is killed; processes are recognised by a marker in their environment, so no other task's or user's process is touched. Before each task a tiny workbook is really recalculated and its value read back. If that fails in two fresh homes in a row, the run stops with `EnvironmentFault`, nothing is recorded for the task, and resuming repeats it.
+- **Alternatives:** one shared LibreOffice profile and no cleanup (the behaviour until now); changing `recalc.py` to check what it saved, rejected because it is part of the skill both methods are given.
+- **Why:** in the held-out run of 13-16 Dec, two MCRDR workers (tasks 15387 and 57354) started LibreOffice themselves; the command timed out but LibreOffice kept running and held the shared profile. Every later `recalc.py` then reported success and saved nothing, for about 4.5 hours each time. The 51 MCRDR tasks started in those periods scored 6 as submitted and 16 after an isolated recalculation; the other 149 scored 46 and 47. A worker also overwrote the shared macro on 16 Dec.
+- **Where:** `skill_agent/private_home.py`; `SpreadsheetSession` (`skill_agent/benchmarks/spreadsheetbench.py`); `ShellTool.execute`; `EnvironmentFault` passes through `run_episode`, `run_experiment` and the inspector's tools.
+- **Ablation:** none as a config switch. The run manifest records `libreoffice_isolation`.
+- **Caveat:** a program a worker starts in the background no longer survives to its next command. Trace2Skill's held-out run (13-15 Dec) predates this and had no such period; in its learning run about five tasks did (11 Dec, 03:42-05:50), two of which gave failure records (of 89).
+- **Status:** written 2026-12-24, tested with real LibreOffice on the GPU server, not yet used in a full run.
+
 ## Decisions about scoring
 
 ### P1. A VAREX document passes only when every scored field is right
