@@ -1,9 +1,10 @@
-"""A task's own home folder, so programs a worker leaves running cannot affect other tasks (decision H6)."""
+"""A task's own home and /tmp, so nothing a worker leaves behind can affect other tasks (decision H6)."""
 
 import asyncio
 import os
 import shutil
 import signal
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -28,12 +29,30 @@ def _marked_processes(home, proc=Path("/proc")):
     return found
 
 
+def private_tmp_available():
+    return sys.platform == "linux" and shutil.which("bwrap") is not None
+
+
 class PrivateHome:
-    """HOME for one task's commands. LibreOffice keeps its profile, macros and lock under it."""
+    """HOME and /tmp for one task's commands. LibreOffice keeps its profile, macros and lock under HOME."""
 
     def __init__(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="skill-agent-home-", ignore_cleanup_errors=True)
-        self.path = Path(self.temporary.name)
+        root = Path(self.temporary.name)
+        self.path, self.tmp = root / "home", root / "tmp"
+        self.path.mkdir()
+        self.tmp.mkdir()
+
+    def wrap(self, args, directory):
+        """The same command, seeing this task's empty /tmp in place of the shared one.
+
+        Task folders live below the shared /tmp, so this task's own two are put back at their usual paths.
+        """
+        if not private_tmp_available():
+            return list(args)
+        bind = [part for source, target in ((self.tmp, "/tmp"), (directory, directory), (self.path, self.path))
+                for part in ("--bind", str(source), str(target))]
+        return ["bwrap", "--dev-bind", "/", "/", *bind, "--chdir", str(directory), "--", *map(str, args)]
 
     def apply(self, environment):
         for name in ("XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME"):
@@ -81,7 +100,8 @@ async def check_recalculation(home, python_executable, recalc_path, timeout=60):
         workbook.active["A1"], workbook.active["A2"], workbook.active["A3"] = 2, 3, "=A1+A2"
         workbook.save(path)
         try:
-            _, output = await process(python_executable, recalc_path, path, "30", timeout=timeout, cwd=directory,
+            _, output = await process(*home.wrap((python_executable, recalc_path, path, "30"), directory),
+                                      timeout=timeout, cwd=directory,
                                       env=home.apply(command_environment(python_executable)))
         except (TimeoutError, asyncio.TimeoutError):
             output = f"no answer within {timeout} seconds"

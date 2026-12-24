@@ -15,7 +15,7 @@ from pathlib import Path
 
 from ..contracts import fingerprint
 from ..pdf_session import OBSERVATION_CHARS, OutputLimitError, ShellTool, python_path
-from ..private_home import libreoffice_available, open_private_home
+from ..private_home import libreoffice_available, open_private_home, private_tmp_available
 from ..storage import write_json
 
 
@@ -291,6 +291,7 @@ class SpreadsheetBenchAdapter:
             "pandas": _version("pandas"),
             "libreoffice": libreoffice,
             "libreoffice_isolation": "private-home-v1" if self._isolates_libreoffice() else None,
+            "private_tmp": self._isolates_libreoffice() and private_tmp_available(),
             "command_timeout_seconds": self.command_timeout,
             "output_limit_bytes": self.output_limit,
             "observation_chars": self.observation_chars,

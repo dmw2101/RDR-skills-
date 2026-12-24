@@ -197,9 +197,10 @@ class ShellTool:
         home = getattr(self.session, "home", None)  # Decision H6.
         if home is not None:
             environment = home.apply(environment)
+        args = [*shell, command]
         try:
             code, text = await process(
-                *shell, command, cwd=self.session.directory, env=environment,
+                *(args if home is None else home.wrap(args, self.session.directory)), cwd=self.session.directory, env=environment,
                 timeout=self.session.command_timeout, limit=self.session.output_limit)
         except OutputLimitError as exc:
             # Decision H1: the worker sees the start and can retry with a narrower command,

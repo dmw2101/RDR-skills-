@@ -16,7 +16,7 @@ from skill_agent.benchmarks.spreadsheetbench import DEFAULT_RECALC, SpreadsheetS
 from skill_agent.contracts import EnvironmentFault
 from skill_agent.models import ModelResponse
 from skill_agent.private_home import (PrivateHome, _marked_processes, check_recalculation, libreoffice_available,
-                                      open_private_home)
+                                      open_private_home, private_tmp_available)
 from skill_agent.runtime import NoSkillPolicy, run_episode
 
 FAKE_RECALC = "import sys, json\nprint(json.dumps({'status': 'success', 'total_errors': 0}))\n"
@@ -43,15 +43,14 @@ async def session_for(root, recalc_path):
 class EnvironmentFaultTests(unittest.IsolatedAsyncioTestCase):
     @unittest.skipUnless(importlib.util.find_spec("openpyxl"), "needs openpyxl")
     async def test_a_false_success_from_recalc_is_an_environment_fault(self):
-        with tempfile.TemporaryDirectory() as temp:
-            script = Path(temp) / "recalc.py"
+        home = PrivateHome()
+        try:
+            script = home.path / "recalc.py"  # A command does not see the shared /tmp.
             script.write_text(FAKE_RECALC)
-            home = PrivateHome()
-            try:
-                with self.assertRaisesRegex(EnvironmentFault, "did not save.*success"):
-                    await check_recalculation(home, sys.executable, script)
-            finally:
-                home.close()
+            with self.assertRaisesRegex(EnvironmentFault, "did not save.*success"):
+                await check_recalculation(home, sys.executable, script)
+        finally:
+            home.close()
 
     async def test_one_failed_check_gets_a_new_home_and_two_stop_the_run(self):
         homes = []
@@ -127,6 +126,35 @@ class LeftoverProcessTests(unittest.IsolatedAsyncioTestCase):
                 await session.close()
 
 
+@unittest.skipUnless(private_tmp_available(), "needs bwrap")
+class PrivateTmpTests(unittest.IsolatedAsyncioTestCase):
+    async def run_in(self, session, command):
+        return await session.tools["shell"].execute({"command": command})
+
+    async def test_tasks_running_together_do_not_see_each_others_or_older_files_in_tmp(self):
+        shared = Path(tempfile.mkstemp(prefix="skill-agent-old-file-", dir="/tmp")[1])
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                sessions = [await session_for(temp, None) for _ in range(3)]
+                try:
+                    for session in sessions:
+                        session.home = PrivateHome()
+                    write = "test ! -e %s && echo %d > /tmp/same-name.txt && sleep .3 && cat /tmp/same-name.txt"
+                    results = await asyncio.gather(*(self.run_in(s, write % (shared, i)) for i, s in enumerate(sessions)))
+                    self.assertEqual([(r["exit_code"], r["output"].strip()) for r in results],
+                                     [(0, "0"), (0, "1"), (0, "2")])
+                    # A task's own scratch files last from one command to its next; its folder is where it was.
+                    again = await self.run_in(sessions[1], "cat /tmp/same-name.txt; pwd; ls input.xlsx; exit 7")
+                    self.assertEqual((again["exit_code"], again["output"].split()), (7, ["1", ".", "input.xlsx"]))
+                    self.assertFalse(Path("/tmp/same-name.txt").exists())
+                finally:
+                    for session in sessions:
+                        await session.close()
+            self.assertTrue(shared.exists())
+        finally:
+            shared.unlink()
+
+
 @unittest.skipUnless(libreoffice_available() and DEFAULT_RECALC.is_file(), "needs LibreOffice and the skill's recalc.py")
 class RealLibreOfficeTests(unittest.IsolatedAsyncioTestCase):
     # What the workers of SpreadsheetBench tasks 15387 and 57354 did in the first held-out run.
@@ -140,11 +168,12 @@ class RealLibreOfficeTests(unittest.IsolatedAsyncioTestCase):
         return json.loads(said["output"])["status"], read["output"].strip()
 
     async def test_the_old_shared_profile_fails_silently(self):
-        """The fault itself, in a throwaway home without the cleanup, so the next test means something."""
+        """The fault itself, without the cleanup and the private /tmp, so the next test means something."""
         with tempfile.TemporaryDirectory() as temp:
             session = await session_for(temp, DEFAULT_RECALC)
             try:
-                with patch.object(session.home, "stop_leftovers"):
+                with (patch.object(session.home, "stop_leftovers"),
+                      patch.object(session.home, "wrap", lambda args, directory: args)):
                     result = await session.tools["shell"].execute({"command": self.STUCK})
                     self.assertIn("timed out", result["output"])
                     self.assertEqual(await self.value_after_recalc(session), ("success", "None"))
@@ -167,6 +196,17 @@ class RealLibreOfficeTests(unittest.IsolatedAsyncioTestCase):
             finally:
                 await first.close()
                 await second.close()
+
+    async def test_three_tasks_recalculate_at_the_same_time(self):
+        with tempfile.TemporaryDirectory() as temp:
+            sessions = await asyncio.gather(*(session_for(temp, DEFAULT_RECALC) for _ in range(3)))
+            try:
+                for _ in range(3):
+                    values = await asyncio.gather(*(self.value_after_recalc(s) for s in sessions))
+                    self.assertEqual(values, [("success", "5")] * 3)
+            finally:
+                for session in sessions:
+                    await session.close()
 
 
 if __name__ == "__main__":
