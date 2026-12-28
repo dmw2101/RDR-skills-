@@ -1,0 +1,138 @@
+{
+  "lf_goal_object_is_cup_or_mug": {
+    "counterexamples": [
+      "The task is 'find two peppershaker and put them in sidetable.'",
+      "The task is 'put some apple in the bowl.'"
+    ],
+    "description": "True if the task sentence in the starting materials names 'cup' or 'mug' as the object to find, transform, or place. In this game 'cup' and 'mug' are two distinct object types, so this flag marks a lookalike-substitution risk.",
+    "examples": [
+      "The task is 'cool some cup and put it in shelf.'",
+      "The task is 'put some mug in the drawer.'"
+    ],
+    "scope": "document"
+  },
+  "lf_goal_object_is_pan": {
+    "counterexamples": [
+      "Your task is to: put a cool pot in cabinet.",
+      "Your task is to: cool some cup and put it in diningtable.",
+      "Your task is to: put a cool tomato in diningtable.",
+      "Your task is to: put some butterknife on sidetable."
+    ],
+    "description": "The task statement names a 'pan' as the object to be found/cooled/placed (e.g. 'cool some pan and put it in diningtable'). True iff the goal object word in the task is 'pan'; false for every other object type (pot, cup, mug, plate, tomato, bread, etc.) and for tasks that do not involve a pan.",
+    "examples": [
+      "Your task is to: cool some pan and put it in diningtable."
+    ],
+    "scope": "document"
+  },
+  "lf_goal_object_is_pot": {
+    "counterexamples": [
+      "cool some potato and put it in cabinet.",
+      "put a kettle in cabinet.",
+      "find two cup and put them in drawer."
+    ],
+    "description": "True if the task sentence in the starting materials names 'pot' as the object to find, transform, or place (e.g. 'cool some pot', 'put a pot in cabinet'). In this game 'pot' is a distinct object type, separate from lookalike types such as kettle, pan, plate, bowl or potato, so this flag marks a lookalike-substitution risk.",
+    "examples": [
+      "Your task is to: cool some pot and put it in cabinet.",
+      "put a pot in microwave."
+    ],
+    "scope": "document"
+  },
+  "lf_room_has_15_or_more_cabinets": {
+    "counterexamples": [
+      "a kitchen whose cabinets are numbered only up to 12 or 13 (e.g., 'a cabinet 13 ... a cabinet 1')",
+      "a bedroom with a dresser and drawers but no cabinet 15 or higher"
+    ],
+    "description": "True if the initial room description lists 15 or more numbered cabinets, i.e., it contains 'cabinet 15' or any higher-numbered cabinet (e.g., 'cabinet 18', 'cabinet 20') among the visible locations. In such rooms a full cabinet-and-drawer sweep costs 30+ of the 50 actions, so every one-action location (including the sinkbasin) must be checked before opening any cabinet.",
+    "examples": [
+      "a kitchen whose room listing includes 'a cabinet 20, a cabinet 19, ... a cabinet 1' (20 cabinets)",
+      "a room listing that mentions 'cabinet 15' or 'cabinet 18' among the locations"
+    ],
+    "scope": "document"
+  },
+  "lf_room_has_many_cabinets": {
+    "counterexamples": [
+      "A room description listing only cabinets 11 through 1 (no cabinet 12 or higher) in a 'find two peppershaker' task."
+    ],
+    "description": "True if the starting room description lists 12 or more numbered cabinets (e.g., it includes 'cabinet 12' or a higher number) among the visible locations, i.e., a large fleet of closed containers where an exhaustive open-and-close sweep would risk the 50-step budget.",
+    "examples": [
+      "A room description listing cabinets 16, 15, 14, ..., 1 in a 'put some kettle on cabinet' task."
+    ],
+    "scope": "document"
+  },
+  "lf_room_has_many_drawers": {
+    "counterexamples": [
+      "A bathroom listing only 'a drawer 6 ... a drawer 1' (six drawers).",
+      "A room listing only 'a drawer 2, a drawer 1'."
+    ],
+    "description": "True if the starting room description lists 8 or more numbered drawers (e.g. it contains 'drawer 8' or a higher number) among the visible locations, so a full go-open-close sweep of drawers would consume 24 or more of the 50-step budget.",
+    "examples": [
+      "A room description listing 'a drawer 10, a drawer 9, a drawer 8, ... a drawer 1' (as in a bedroom with ten drawers)."
+    ],
+    "scope": "document"
+  },
+  "lf_task_clean_and_place_multi_instance_destination": {
+    "counterexamples": [
+      "clean some soapbar and put it in toilet, with the room listing only a single toilet 1",
+      "put a remotecontrol in sofa, with no clean requirement",
+      "find two creditcard and put them in armchair, with no clean requirement"
+    ],
+    "description": "True if the task text requires placing an object in a clean state (i.e. the goal says 'a clean X in/on Y' or 'clean X and put it in Y'), AND the starting room description lists two or more numbered instances of the destination receptacle type Y named in the task (e.g. stoveburner 1, stoveburner 2, ...).",
+    "examples": [
+      "put a clean kettle in stoveburner, with the room listing stoveburner 1, stoveburner 2, stoveburner 3, stoveburner 4"
+    ],
+    "scope": "document"
+  },
+  "lf_task_examine_under_desklamp": {
+    "counterexamples": [
+      "Your task is to: examine the alarmclock with the desklamp.",
+      "Your task is to: put a bowl in cabinet.",
+      "Your task is to: clean some soapbar and put it in toilet."
+    ],
+    "description": "True if the task sentence in the starting materials says to look at or examine some object under the desklamp, i.e. the goal text contains the phrase 'under the desklamp' (an Examine-in-Light task). Judged from the task sentence only, not from room contents.",
+    "examples": [
+      "Your task is to: look at bowl under the desklamp.",
+      "Your task is to: examine the mug under the desklamp."
+    ],
+    "scope": "document"
+  },
+  "lf_task_find_two_and_put_them_in": {
+    "counterexamples": [
+      "Your task is to: put two cd in drawer.",
+      "Your task is to: put a pillow in armchair."
+    ],
+    "description": "The task sentence is phrased 'find two (or other plural) X and put them in Y', i.e. it contains an explicit 'find' clause joined by 'and put them in' (for example 'find two cd and put them in drawer'), rather than the direct 'put (two) X in Y' phrasing.",
+    "examples": [
+      "Your task is to: find two cd and put them in drawer.",
+      "Your task is to: find two peppershaker and put them in sidetable."
+    ],
+    "scope": "document"
+  },
+  "lf_task_heat_food_item": {
+    "counterexamples": [
+      "put some potato on diningtable.",
+      "cool some potato and put it in fridge.",
+      "put a pan in cabinet.",
+      "examine the pillow with the desklamp."
+    ],
+    "description": "True if the task sentence is a HEAT task whose object is a small food item: it starts with 'heat some ...' (or 'heat the ...') and the object named is a food such as potato, bread, tomato, pepper, lettuce, egg, or lemon (e.g. 'heat some potato and put it in sidetable'). False for non-heat tasks (put/find/cool/examine) and false for heat tasks whose object is a container.",
+    "examples": [
+      "heat some potato and put it in sidetable.",
+      "heat some tomato and put it in diningtable."
+    ],
+    "scope": "document"
+  },
+  "lf_task_is_cool_and_place": {
+    "counterexamples": [
+      "heat some bread and put it in diningtable.",
+      "find two statue and put them in diningtable.",
+      "put a pillow in armchair.",
+      "examine the pillow with the desklamp."
+    ],
+    "description": "True if the task sentence in the starting materials is a cool-and-place task: it contains the word 'cool' (e.g., 'cool some lettuce and put it in diningtable'), meaning the goal object must be cooled with the fridge before being placed. False for tasks using other verbs such as heat, clean, examine, find, put, or move.",
+    "examples": [
+      "cool some lettuce and put it in diningtable.",
+      "cool the egg and put it in the fridge."
+    ],
+    "scope": "document"
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "worker": {
+    "version": 1,
+    "model": {
+      "factory": "skill_agent.models:SwitchingClient",
+      "options": {
+        "model": "llama-3.2-3b-instruct",
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "max_tokens": 512,
+        "seed": 42,
+        "timeout": 900,
+        "chat_template_kwargs": {
+          "date_string": "26 Jul 2024"
+        }
+      }
+    },
+    "benchmark": {
+      "factory": "alfbench:Adapter",
+      "options": {}
+    },
+    "skill": {
+      "id": "alfworld"
+    },
+    "run": {
+      "split": "dev",
+      "limit": null,
+      "replicates": 1,
+      "concurrency": 1,
+      "max_calls": 50,
+      "timeout_seconds": 1800,
+      "skill_loading": "initial",
+      "conditions": [
+        "reduced"
+      ],
+      "task_ids": [
+        "train:0000",
+        "train:0001",
+        "train:0002",
+        "train:0003",
+        "train:0004",
+        "train:0005",
+        "train:0006",
+        "train:0007",
+        "train:0008",
+        "train:0009",
+        "train:0010",
+        "train:0011",
+        "train:0012",
+        "train:0013",
+        "train:0014",
+        "train:0015",
+        "train:0016",
+        "train:0017",
+        "train:0018",
+        "train:0019",
+        "train:0020",
+        "train:0021",
+        "train:0022",
+        "train:0023",
+        "train:0024",
+        "train:0025",
+        "train:0026",
+        "train:0027",
+        "train:0028",
+        "train:0029",
+        "train:0030",
+        "train:0031",
+        "train:0032",
+        "train:0033",
+        "train:0034",
+        "train:0035",
+        "train:0036",
+        "train:0037",
+        "train:0038",
+        "train:0039",
+        "train:0040",
+        "train:0041",
+        "train:0042",
+        "train:0043",
+        "train:0044",
+        "train:0045",
+        "train:0046",
+        "train:0047",
+        "train:0048",
+        "train:0049",
+        "train:0050",
+        "train:0051",
+        "train:0052",
+        "train:0053",
+        "train:0054",
+        "train:0055",
+        "train:0056",
+        "train:0057",
+        "train:0058",
+        "train:0059",
+        "train:0060",
+        "train:0061",
+        "train:0062",
+        "train:0063",
+        "train:0064",
+        "train:0065",
+        "train:0066",
+        "train:0067",
+        "train:0068",
+        "train:0069",
+        "train:0070",
+        "train:0071",
+        "train:0072",
+        "train:0073",
+        "train:0074",
+        "train:0075",
+        "train:0076",
+        "train:0077",
+        "train:0078",
+        "train:0079",
+        "train:0080",
+        "train:0081",
+        "train:0082",
+        "train:0083",
+        "train:0084",
+        "train:0085",
+        "train:0086",
+        "train:0087",
+        "train:0088",
+        "train:0089",
+        "train:0090",
+        "train:0091",
+        "train:0092",
+        "train:0093",
+        "train:0094",
+        "train:0095",
+        "train:0096",
+        "train:0097",
+        "train:0098",
+        "train:0099",
+        "train:0100",
+        "train:0101",
+        "train:0102",
+        "train:0103",
+        "train:0104",
+        "train:0105",
+        "train:0106",
+        "train:0107",
+        "train:0108",
+        "train:0109",
+        "train:0110",
+        "train:0111",
+        "train:0112",
+        "train:0113",
+        "train:0114",
+        "train:0115",
+        "train:0116",
+        "train:0117",
+        "train:0118",
+        "train:0119",
+        "train:0120",
+        "train:0121",
+        "train:0122",
+        "train:0123",
+        "train:0124",
+        "train:0125",
+        "train:0126",
+        "train:0127",
+        "train:0128",
+        "train:0129",
+        "train:0130",
+        "train:0131",
+        "train:0132",
+        "train:0133",
+        "train:0134",
+        "train:0135",
+        "train:0136",
+        "train:0137",
+        "train:0138",
+        "train:0139",
+        "train:0140",
+        "train:0141",
+        "train:0142",
+        "train:0143"
+      ]
+    }
+  },
+  "learners": {
+    "mcrdr": {
+      "version": 1,
+      "name": "alfworld-mcrdr",
+      "condition": "reduced",
+      "hooks": {
+        "factory": "alfbench:Hooks"
+      },
+      "cornerstones_per_episode": 6,
+      "verifier": {
+        "model": {
+          "factory": "skill_agent.models:SwitchingClient",
+          "options": {
+            "model": "llama-3.1-8b-instruct-awq",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "max_tokens": 8192,
+            "seed": 42,
+            "timeout": 1800,
+            "chat_template_kwargs": {
+              "date_string": "26 Jul 2024"
+            }
+          }
+        },
+        "max_calls": 30,
+        "timeout_seconds": 1800,
+        "concurrency": 1,
+        "passing_examples": true
+      },
+      "judge": {
+        "model": {
+          "factory": "skill_agent.jev:JevClient",
+          "options": {
+            "model": "jev-1.14.0"
+          }
+        }
+      },
+      "merge": {
+        "model": {
+          "factory": "skill_agent.models:SwitchingClient",
+          "options": {
+            "model": "llama-3.1-8b-instruct-awq",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "max_tokens": 64000,
+            "seed": 42,
+            "timeout": 4500,
+            "chat_template_kwargs": {
+              "date_string": "26 Jul 2024"
+            }
+          }
+        }
+      },
+      "validation": {
+        "enabled": false,
+        "replicates": 1,
+        "changed_successes": "rerun",
+        "protected_limit": 0,
+        "max_calls": 20,
+        "timeout_seconds": 1800,
+        "check_prior_successes": false,
+        "judge_model": {
+          "factory": "skill_agent.jev:JevClient",
+          "options": {
+            "model": "jev-1.14.0"
+          }
+        }
+      },
+      "mode": "incremental",
+      "batch_size": 1,
+      "base_tree": "root_only"
+    },
+    "trace2skill": {
+      "version": 1,
+      "name": "alfworld-trace2skill",
+      "condition": "reduced",
+      "hooks": {
+        "factory": "alfbench:Hooks"
+      },
+      "cornerstones_per_episode": 6,
+      "verifier": {
+        "model": {
+          "factory": "skill_agent.models:SwitchingClient",
+          "options": {
+            "model": "llama-3.1-8b-instruct-awq",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "max_tokens": 8192,
+            "seed": 42,
+            "timeout": 1800,
+            "chat_template_kwargs": {
+              "date_string": "26 Jul 2024"
+            }
+          }
+        },
+        "max_calls": 30,
+        "timeout_seconds": 1800,
+        "concurrency": 1,
+        "passing_examples": true
+      },
+      "judge": {
+        "model": {
+          "factory": "skill_agent.jev:JevClient",
+          "options": {
+            "model": "jev-1.14.0"
+          }
+        }
+      },
+      "merge": {
+        "model": {
+          "factory": "skill_agent.models:SwitchingClient",
+          "options": {
+            "model": "llama-3.1-8b-instruct-awq",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "max_tokens": 64000,
+            "seed": 42,
+            "timeout": 4500,
+            "chat_template_kwargs": {
+              "date_string": "26 Jul 2024"
+            }
+          }
+        }
+      },
+      "validation": {
+        "enabled": false,
+        "replicates": 1,
+        "changed_successes": "rerun",
+        "protected_limit": 0,
+        "max_calls": 20,
+        "timeout_seconds": 1800,
+        "check_prior_successes": false,
+        "judge_model": {
+          "factory": "skill_agent.jev:JevClient",
+          "options": {
+            "model": "jev-1.14.0"
+          }
+        }
+      },
+      "mode": "incremental",
+      "batch_size": 1,
+      "base_tree": "root_only"
+    }
+  },
+  "models": {
+    "8100": {
+      "id": "llama-3.2-3b-instruct",
+      "max_model_len": 131072,
+      "revision": "006f5dcd1393c3add266de40994ba96225e9689d"
+    },
+    "8101": {
+      "id": "llama-3.1-8b-instruct-awq",
+      "max_model_len": 114688,
+      "revision": "db1f81ad4b8c7e39777509fac66c652eb0a52f91"
+    }
+  },
+  "updater": "3d0b52a140f002a512930252b613c49048f7d5ac",
+  "source": {
+    "src/rdr_engine/__init__.py": "0d73c630167acbd10fe41cd4a8fa02bc91e5504c600eee44474b3805ac2560b5",
+    "src/rdr_engine/_json.py": "6fa8384fadcae2c43c3f1bb085dfdbfe8e58a7983f2e22dc2fe3f4951965631c",
+    "src/rdr_engine/demo.py": "9e86a1ceab328540e73f21b25bba6cf2ce382ad5fea017f0bf1ace3fef44a5cd",
+    "src/rdr_engine/engine.py": "182794c63263cdb9a53ff2062d05efff7f9b2ca686f45da67a4b9041b5705470",
+    "src/rdr_engine/learned.py": "5b8dfdbd9eb77d96bc4f502a2697fbba76966cd5fee29cf10fec7e97065b40fd",
+    "src/rdr_engine/prompts/skill_to_rules_system.md": "ca871d6f76c28b8a76c6cc48b7d0f284117d9eaf4455773a032ffa4b111057d0",
+    "src/rdr_engine/skill_cases.py": "5fd277c60e338ea782fca920f3c1cba004924f859e0cf76639ac0541994522d8",
+    "src/rdr_engine/skill_compiler.py": "9c21c7bd91e02f4f01370142b7f012cd490eaf920df28c1f66cce89b93a5c067",
+    "src/rdr_engine/skill_renderer.py": "89717c8598421ef6ae225668ae50c47c2af1775c05902c148213d5e70e1221de",
+    "src/rdr_engine/skill_tool.py": "d70b76727a6e1acf39668f99549847ee043ffa6ae4a59c41d2dbe3ea9f59d7f9",
+    "src/rdr_engine/types.py": "9153936d46df325b6edb14c12d347465fd5602f9115b31101e545c0385506aa7",
+    "src/rdr_engine/visualise.py": "791b743b406603b49430282c17cb711bf930e111b9440654e844f30fe26b7e52",
+    "src/rdr_service/__init__.py": "d43ed48589934e384a657e0c4df730314682ec605bdc090c6adcb2fc7359b2d3",
+    "src/rdr_service/__main__.py": "d35dabcedc5efdd6100be2d650cecc9134afeb8c6396c4718714468840ae0736",
+    "src/rdr_service/backend.py": "39a287c808afc8f0a1b4c792acf55e21484b861d32c6bebd753257d7559f6bb1",
+    "src/rdr_service/server.py": "aa3caa0131327d06271d1024a702aaa3f2f25797aaba428faaa960fab4e6bb52",
+    "src/skill_agent/__init__.py": "198bab4bde7dfe97c4fd237af06be6a4b808d98f7987c00dca9c1539768bc58e",
+    "src/skill_agent/__main__.py": "b2df4ba897650cc52ae26f382874a861304edcef7eb7d1586ab8a4f8dca38141",
+    "src/skill_agent/bank_selection.py": "4671f3165b581a5964d958efbebe6ef09f41e6c8639869e95656bbd302fd3ee7",
+    "src/skill_agent/benchmarks/__init__.py": "b7ff392c3ceff62c1650d107222720e56aedbc5497f27d2815c3466378d9a6e7",
+    "src/skill_agent/benchmarks/sopbench_bank.py": "5b53a5991780b8d7db72d175d5e8b64634803b2783ba455dddc873eba2e11d2b",
+    "src/skill_agent/benchmarks/spreadsheetbench.py": "bfe948ce0a93577df7581538a931cee5fd8ed92264321eff0a698bcfe2a28766",
+    "src/skill_agent/benchmarks/varex.py": "4f487b6ff7107c7ce30fe163b5dae106dbebdf7eecf2b4e5eab1d37f5a58e7f1",
+    "src/skill_agent/benchmarks/varex_score.py": "d383bb96a00273a9211d89f22a7b6ab592b71dd883122cd1630c6184676cd0d5",
+    "src/skill_agent/contracts.py": "f23fc8295f51bc11d45c5c79b18e06aea76e206b81b7ffc48244dd2464f2c0b8",
+    "src/skill_agent/experiments.py": "0e7aa27107b2be6d7cf2b54aae8bdd750a059767020cdc337da204cc7ba5c538",
+    "src/skill_agent/http.py": "c27f207a7c9f9381b540d8a7774546918021ceafc90d1389d0ca210255058232",
+    "src/skill_agent/jev.py": "7bf22df7f1d94e5b492fdd4d5ff00444d1f7e03c76731670f055bfe607442b40",
+    "src/skill_agent/learned_features.py": "81a0793027c5b02d66c02ae38923f36861cdf6c2976e2fe8c7b64b9c572f4942",
+    "src/skill_agent/local_models.py": "afd924840b569116f395f15157aea275d991bb0fac0d27901d651d38acbba458",
+    "src/skill_agent/models.py": "3232e613fe3d0fc308d1a382a93e369774c84efb4d4a90778bc4aa6e01bb24c0",
+    "src/skill_agent/pdf_session.py": "5aeb3f9a3e55f44db0c33d716b84bd6e68469be6ab681da0866fb7e15cd7352c",
+    "src/skill_agent/private_home.py": "1b2d5d162e6ad0def0c479f0cab95c7a48707dbd8384143ba52e0f79cabc1f1d",
+    "src/skill_agent/reporting.py": "6e529bb2f2b710c54106423a264c5d5dce9a321621461cb92c56d03ed2c7df51",
+    "src/skill_agent/resolvers.py": "bbd9dbeb2bbe6f8e5fda39538f862dfc2597c75231733622bf2eba8ed5fae277",
+    "src/skill_agent/runtime.py": "9b24324a103f1aeecde59babf758855a33464e56cea4fbfb718e53058f554711",
+    "src/skill_agent/storage.py": "97b2bc170511c199de126681c9f3b6e5cb4e32e1b8f72676a6251fe4f1a25775",
+    "src/trace_learner/__init__.py": "2a6bb4836df6bb16faeb2dbdd51247f9867a5d85d751a2900ca1401c0c8c3e09",
+    "src/trace_learner/__main__.py": "c338a6aff4e553e656df1f4c72e4063d545079628c286ad367b798b097742ac3",
+    "src/trace_learner/benchmarks/__init__.py": "152741692e5c9778099982788d34531829cc5f52d5c63e73eab0c59cac82e1e1",
+    "src/trace_learner/benchmarks/spreadsheetbench.py": "126d6aa219a30ab9bcbdf7f5cb17c25f6b644c0f47164ede7788d51a44dc660e",
+    "src/trace_learner/benchmarks/varex.py": "949d92cce67321380052eb23a4e3e37cea2e8a5cdab6721b405f0e96595e6b40",
+    "src/trace_learner/consolidate.py": "4734c116f418e5fe8d44fdad6f44b449c53e8b1def86aebe3aeb3827b6489976",
+    "src/trace_learner/hooks.py": "b70ad5541d8e94e29125d12073aa59ff16d80616e7d428bbfab19847249f634c",
+    "src/trace_learner/incremental.py": "bc018fbe4aae12bcb9f96b444cc66a95f6eefaab86103d76c2fb2abb994dc615",
+    "src/trace_learner/passing.py": "9e01d6351bd62edf38499f5940cc861d0477eaa5c74a9ec5120170cdcc308233",
+    "src/trace_learner/pipeline.py": "07e6e86be2e4d3fa021951f3b32777b89f4e5f584c895d1deca8fbbfa9fc69fa",
+    "src/trace_learner/prompts/merge.md": "89e80ea844c41e2387cc20e78f81ff074c77e48a36c7d25dcfafc148442b0c21",
+    "src/trace_learner/prompts/verifier.md": "29152a38f5f9ba41eacbe1f21bb4e5f1ddbe015d27fec4c3a212638f1fbd3e82",
+    "src/trace_learner/proposals.py": "806f1c64287f6e420f9da64e3498469c273d31150342905c023c6b2599cf38ea",
+    "src/trace_learner/records.py": "05c35b83510060b7d3075a680405e3b956caa5eb11d613707d1d540394f5f57f",
+    "src/trace_learner/report.py": "42b5e2cb4fe34679434f68580e7e5ce66080584ff397e1c4d6a483281e7c5a52",
+    "src/trace_learner/rules_log.py": "e197673d13f57170601bd9b5bffd746d77c504214e9b7817fad95f5e1369c08c",
+    "src/trace_learner/validate.py": "91128105dea6d871527abaca33b31cb5f58fef4a0af558cea47eb2e7dea74152",
+    "src/trace_learner/verifier.py": "d4486934156e76e53e2670cd28bd422e735ee7fe81cd52294999b63534362295",
+    "src/trace_learner/workspace.py": "c00b6f2106a87016b569fc9d80459fce8a1462d97bae77feb30ba5326f6b72a3"
+  },
+  "input_sha256": {
+    "split.json": "ccabfc1cbd744c51ecf6ad6473d501ffbb79b50b75d0dcfe705894f6a0fb37dc",
+    "games.json": "f0d2e4dd8ecb6619f6eab4b6ccdec7604fdbecf73108c0711dc130bdccae8b61",
+    "worker.json": "c330014a17e8828cdc0033055a8596e1952e1fc27d3dd639952e8a965866e1ae",
+    "heldout.json": "388cad8a10f2617d5a0a763c950d515ab48f17f1975a8010e8fcc99cb8b953b5",
+    "alfbench.py": "72d28afab3de6f0e7cdcb6903edfaec4fa82e003714cbad1bfb408845d46ecdd",
+    "runner.py": "3209d9c48f78031964fb027a5d5b141cce45bb2fb0d8f7bce62b226a192315da",
+    "weights.json": "67b010637ac448644bcfee4dd23b0fc8ea467eb038d4c0fe5039de781635ff09",
+    "serve.sh": "4ee545790badbe2c6155d9dc362b0ac29346b23d32324c616590d0374ac1fe15",
+    "llama.jinja": "67081d8d8cb3ad6fcfe2ffeb83adaceb81c45b0bcccd874b7894d4b69d7e00c4",
+    "launch.sh": "7c5e6737223bfa2d541ad3fe647a14aec5e1bb0a8ece2222747d10d422b1bb04",
+    "plan.md": "b8cf18181ae12f4047f1c61e0f06f87eeebaa88bb60cfd51a52339cd1fb46635",
+    "smoke.py": "f73af6f3a339cb7418972a68b765a040c1d7eb441497e1819c03e3b31051a6d2",
+    "audit.py": "c69d37e67956db2a6ee38dd58d761fdcf72223081546ea7f5c8824d2d95b905a",
+    "initial.md": "01bd29e825b81715e7b592e135a9a9d6d0f812a5e84dcd56b51cc1075247f941",
+    "SKILL.md": "abd61db568fcd29dda2dc4bc3dbc719f65ac6cb105818a429cb191336eb3af37",
+    "quick_validate.py": "f65315971b2a723349234947062de2ffae76cad98884b7f441e453e6dbe01892"
+  },
+  "split_sha256": "ccabfc1cbd744c51ecf6ad6473d501ffbb79b50b75d0dcfe705894f6a0fb37dc"
+}

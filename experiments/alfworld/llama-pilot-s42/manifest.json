@@ -1,0 +1,200 @@
+{
+  "worker_ids": [
+    "train:0000",
+    "train:0003",
+    "train:0009",
+    "train:0012",
+    "train:0021",
+    "train:0022",
+    "train:0025",
+    "train:0043",
+    "train:0046",
+    "train:0050",
+    "train:0082",
+    "train:0106",
+    "train:0109",
+    "train:0120",
+    "train:0126",
+    "train:0140",
+    "train:0142",
+    "train:0143"
+  ],
+  "inspector_ids": [
+    "train:0000",
+    "train:0003",
+    "train:0022",
+    "train:0025",
+    "train:0046",
+    "train:0082",
+    "train:0109",
+    "train:0120",
+    "train:0140",
+    "train:0143"
+  ],
+  "task_types": {
+    "train:0000": "pick_two_obj_and_place",
+    "train:0003": "look_at_obj_in_light",
+    "train:0009": "pick_two_obj_and_place",
+    "train:0012": "pick_heat_then_place_in_recep",
+    "train:0021": "look_at_obj_in_light",
+    "train:0022": "pick_cool_then_place_in_recep",
+    "train:0025": "pick_clean_then_place_in_recep",
+    "train:0043": "pick_clean_then_place_in_recep",
+    "train:0046": "pick_and_place_simple",
+    "train:0050": "pick_and_place_simple",
+    "train:0082": "pick_two_obj_and_place",
+    "train:0106": "pick_heat_then_place_in_recep",
+    "train:0109": "pick_heat_then_place_in_recep",
+    "train:0120": "look_at_obj_in_light",
+    "train:0126": "pick_cool_then_place_in_recep",
+    "train:0140": "pick_cool_then_place_in_recep",
+    "train:0142": "pick_and_place_simple",
+    "train:0143": "pick_clean_then_place_in_recep"
+  },
+  "seed": 42,
+  "limits": {
+    "actions": 50,
+    "inspection_calls": 30,
+    "seconds": 1800
+  },
+  "models": {
+    "A": {
+      "base_url": "http://127.0.0.1:8100/v1",
+      "model": "llama-3.2-3b-instruct",
+      "api_key_env": null,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5,
+      "max_tokens": 512,
+      "seed": 42,
+      "timeout": 900,
+      "peers": [
+        "http://127.0.0.1:8101/v1"
+      ],
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      }
+    },
+    "B": {
+      "base_url": "http://127.0.0.1:8100/v1",
+      "model": "llama-3.2-3b-instruct",
+      "api_key_env": null,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "max_tokens": 512,
+      "seed": 42,
+      "timeout": 900,
+      "peers": [
+        "http://127.0.0.1:8101/v1"
+      ],
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      }
+    },
+    "C": {
+      "base_url": "http://127.0.0.1:8100/v1",
+      "model": "llama-3.2-3b-instruct",
+      "api_key_env": null,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "max_tokens": 512,
+      "seed": 42,
+      "timeout": 900,
+      "peers": [
+        "http://127.0.0.1:8101/v1"
+      ],
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      }
+    },
+    "D": {
+      "base_url": "http://127.0.0.1:8101/v1",
+      "model": "llama-3.1-8b-instruct-awq",
+      "api_key_env": null,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "max_tokens": 512,
+      "seed": 42,
+      "timeout": 900,
+      "peers": [
+        "http://127.0.0.1:8100/v1"
+      ],
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      }
+    },
+    "inspector": {
+      "base_url": "http://127.0.0.1:8101/v1",
+      "model": "llama-3.1-8b-instruct-awq",
+      "api_key_env": null,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 20,
+      "max_tokens": 8192,
+      "seed": 42,
+      "timeout": 1800,
+      "peers": [
+        "http://127.0.0.1:8100/v1"
+      ],
+      "chat_template_kwargs": {
+        "date_string": "26 Jul 2024"
+      },
+      "presence_penalty": 0.0
+    }
+  },
+  "judge": {
+    "factory": "skill_agent.jev:JevClient",
+    "options": {
+      "model": "jev-1.14.0"
+    }
+  },
+  "choice_arms": [
+    "C",
+    "D"
+  ],
+  "baseline": "saved Llama MCRDR worker, no accepted rules",
+  "inspection_source": "saved original failures, original version and earlier passing examples",
+  "traces": {
+    "train:0000": "192bc08e410d76de88f89cd983f42d08d4d001e1d651046a1caf50bad544d37f",
+    "train:0003": "6ee56be3385f1d37342ecd050f51b97ef239c17036885a760e1e44e56382e876",
+    "train:0009": "3edbc003caaf2cd2913088c08926a77adc77e0deae30d68ca0ab88e20eedfec9",
+    "train:0012": "1609446ffa1bd5d67d1cb542f3b04f7e17d97e004ad841f532f97ee26b9161e4",
+    "train:0021": "69f7260f31dfefe8e51a10ee73c9f0b760cde3f5ef3e065243c9c2c282558011",
+    "train:0022": "0af7f566cfa38d1ae1b83f4e24dbf8e631041c4a55b71a33c5fa523a428eff2b",
+    "train:0025": "e0ef514933bab032c8642f4616e433d51e7036bdd5be8819e58a3ed6de09f308",
+    "train:0043": "87c34da1bd9033bc60c2741215d348aa53d5f58c1a37ec362b942a5206d0c41c",
+    "train:0046": "b4e0ed11b054dc8e1217b266c93d3a91fd97e1b849beeaa7bc9e28f6b136dec9",
+    "train:0050": "780b01e6df32dec1670494f0434301ac5afd71285edd17b1299267740bd05a0a",
+    "train:0082": "3d0de3ee432eaf56800a5eb4267035dbba09f8da963fefd31953da6af6370898",
+    "train:0106": "d458f7b35a57d86fbc5b0b31328fc32c70edd4cf7200dc7deef18ca65c75e847",
+    "train:0109": "f3ce874ba6773cca5c11c844e2c9da4fb17623e2d4ebc53edf75c81d46e4da28",
+    "train:0120": "f64f2c47d62ad28fffc0d862650bcc9cdf186a1d1838cb6431021263098404eb",
+    "train:0126": "a7a41efbada9756547390ae4eb5575f5f36c0ce1a6df2ebb56021a64e7d95f1a",
+    "train:0140": "8642f978d4f6e5d5a48ad6f20488a6b97c9fa97b6121bb7de825804a2a2567cc",
+    "train:0142": "716d731998a99c476bd6fb0eba5b69f253dbd6ff4a9fd3325841546fe6c6c943",
+    "train:0143": "86aeb4ca325c76d47ddf3bd8150815991c08b2bb9277773210a35a62d51348e3"
+  },
+  "source": {
+    "pilot.py": "dc7467acfbcb52bc6789189512410730a10309e9ec39b6cd79a1db17e93da2f0",
+    "alfbench.py": "72d28afab3de6f0e7cdcb6903edfaec4fa82e003714cbad1bfb408845d46ecdd",
+    "games.json": "f0d2e4dd8ecb6619f6eab4b6ccdec7604fdbecf73108c0711dc130bdccae8b61",
+    "weights.json": "67b010637ac448644bcfee4dd23b0fc8ea467eb038d4c0fe5039de781635ff09",
+    "split.json": "ccabfc1cbd744c51ecf6ad6473d501ffbb79b50b75d0dcfe705894f6a0fb37dc",
+    "llama.jinja": "67081d8d8cb3ad6fcfe2ffeb83adaceb81c45b0bcccd874b7894d4b69d7e00c4",
+    "alfworld.md": "af8317d3eae52fa1a9600b95b0b5bf18bb47de84204456e14cf73125f02d2b9a",
+    "verifier.py": "d86f859b8339b2920cc451e2ec6a11f1694526af82c440422e3a1169c6e950a2",
+    "runtime.py": "9b24324a103f1aeecde59babf758855a33464e56cea4fbfb718e53058f554711",
+    "models.py": "3232e613fe3d0fc308d1a382a93e369774c84efb4d4a90778bc4aa6e01bb24c0"
+  }
+}

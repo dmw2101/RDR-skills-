@@ -1,0 +1,103 @@
+{
+  "reasoning": "Merged all six patches into one coherent SKILL.md update. Conflicting search-ordering and budgeting edits were synthesized into a single Principle 2. Exact-object matching and wrong-object recovery were consolidated into Principle 3. Transform edits were merged into one holding-based Principle 4 with direct clean/heat/cool syntax and anti-container guidance. Destination-early, direct delivery, no re-take, and progress verification were combined into Principles 5 and 6. Admissible/visible action and no-invalid-repeat guidance were placed in Principle 8, with a new Principle 9 for one-carry/ferry loop and per-location overhead. Task-table rows were updated for exact appliance verbs and heat-while-holding, plus an Examine-in-Light operational note. A single common-mistake bullet was added for post-placement idle loops.",
+  "edits": [
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## Overview",
+      "target_text": "",
+      "content": "**Output format**: Always output a brief `...` for reasoning, then one non-empty `<action>...</action>` containing one admissible action.",
+      "old_text": "**Output format**: Always output `...` for reasoning, then `<action>...</action>` for the chosen action.",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## Task Types",
+      "target_text": "",
+      "content": "| Clean & Place | Clean object X and put in/on Y | Find X -> take X -> go to sinkbasin -> issue `clean X with sinkbasin <n>` -> go to Y -> put X |\n| Heat & Place | Heat object X and put in/on Y | Find X -> take X -> go to microwave -> issue `heat X with microwave <n>` while holding X (do not put X in first) -> go to Y -> open Y if closed -> put X |\n| Cool & Place | Cool object X and put in/on Y | Find X -> take X -> go to fridge -> issue `cool X with fridge <n>` -> go to Y -> put X |\n\n**Examine in Light – operational detail**: Keep holding X while searching for a desklamp. `use desklamp` is admissible only at the surface holding the desklamp, often a different surface from where X was found; if absent, `go to` unvisited surfaces until it appears, then use it immediately. `examine X` alone does not satisfy 'under the desklamp'; do not put X down, loop on examining, or stay at the same surface.",
+      "old_text": "| Clean & Place | Clean object X and put in/on Y | Find X -> take X -> go to sink -> clean X -> go to Y -> put X |\n| Heat & Place | Heat object X and put in/on Y | Find X -> take X -> go to microwave -> heat X -> go to Y -> put X |\n| Cool & Place | Cool object X and put in/on Y | Find X -> take X -> go to fridge -> cool X -> go to Y -> put X |",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## General Principles",
+      "target_text": "",
+      "content": "2. **Budgeted, prioritized search**: If the goal object is not visible, search open/visible surfaces first (countertops, stoveburners, diningtable, tables, shelves, dressers, beds, sofas), including likely destination-type surfaces (e.g., stoveburners if the destination is a stoveburner). Then open closed containers (drawers, cabinets, fridge; sinkbasin when relevant) one at a time; do not judge them empty without opening. Check each surface/container once, track it, and avoid exhaustive sweeps; in large rooms, keep a checklist and count numbered instances separately. If the step budget is tight, stop opening closed containers and check unexplored open surfaces first. Reserve enough actions for the finish (roughly <=20 search actions in a 50-step task; keep ~5-8 for transform/delivery). For 'put N objects in a drawer', treat destination drawers as delivery-only until the object is in hand; do not open them as search sources.",
+      "old_text": "2. **Systematic exploration**: Search each surface and container exactly once before revisiting. Open closed containers (drawers, cabinets, fridge) before judging them empty.",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## General Principles",
+      "target_text": "",
+      "content": "3. **Grab the exact goal object immediately**: Take a visible, reachable object right away only if its observed name/type exactly matches the goal (case-insensitive; `cup` != `mug`, `butterknife` != `knife`, `cloth` != `towel`/`handtowel`). Never take a near-synonym or irrelevant object; if you accidentally hold the wrong item, put it back immediately to free your hand and continue searching.",
+      "old_text": "3. **Grab immediately**: When a required object is visible and reachable, take it right away before moving elsewhere.",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## General Principles",
+      "target_text": "",
+      "content": "4. **Transform while holding**: For clean/heat/cool tasks, take the object, go to the correct appliance, and issue the direct admissible verb while holding it (`clean X with sinkbasin <n>`, `heat X with microwave <n>`, or `cool X with fridge <n>`); confirm the state-change observation. Do not treat the appliance as a container: do not put the object inside, close the appliance, or toggle it as a substitute for the state change (especially the microwave). If the transform action is missing because the object is already inside, take the object out first, then transform it while holding it. After success, the object remains in your inventory; proceed directly to delivery.",
+      "old_text": "4. **Transform before placing**: If the task requires cleaning, heating, or cooling, perform the state change at the appropriate appliance before heading to the final destination.",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## General Principles",
+      "target_text": "",
+      "content": "5. **Check destination when useful, then deliver directly**: In pick/place, transform, and examine tasks, check likely instances of destination Y early (unless it is a delivery-only drawer) because X may already be there; if visible, take it. Once holding the goal object (transformed if required), navigate straight to Y and place it. If you are already at Y holding X, issue the place action immediately; do not issue `take X from ...` or idle actions.",
+      "old_text": "5. **Direct delivery**: Once holding the transformed (or untransformed) goal object, navigate straight to the target receptacle and place it.",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## General Principles",
+      "target_text": "",
+      "content": "6. **Track, verify, and update progress**: Maintain counts of objects still to find and to place, and record placements so you never re-take an object you already moved. Before stopping, verify that each placed or transformed object's exact name/type matches the goal; if a look-alike was used, correct it. Stop only when all counts reach zero and all goal conditions are verified.",
+      "old_text": "6. **Track progress**: Maintain an internal count of how many objects still need to be found and placed. Only stop searching when the count reaches zero.",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "replace_in_section",
+      "target_section": "## General Principles",
+      "target_text": "",
+      "content": "8. **Act only on admissible, visible objects**: Always choose one complete admissible action. Issue open/clean/heat/cool/take/put only for objects and appliances currently visible; if something is not visible, move there first. Do not invent actions, and do not repeat a rejected or invalid action.",
+      "old_text": "8. **Only choose admissible actions**: Always pick an action from the admissible action list. Do not invent actions.",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "append_to_section",
+      "target_section": "## General Principles",
+      "target_text": "",
+      "content": "\n9. **One-carry limit and per-location overhead**: You can hold only one object at a time. For multi-object tasks, use a ferry loop: take -> place in the target receptacle (or a temporary open receptacle) -> return -> take the next. After `go to X`, the observation already lists its contents; do not issue redundant `look`/`examine` at the same location, do not `close` a drawer/cabinet immediately after reading it unless required, and stop searching for that instance once it is held.",
+      "old_text": "",
+      "after_section": ""
+    },
+    {
+      "file": "SKILL.md",
+      "op": "append_to_section",
+      "target_section": "## Common Mistakes to Avoid",
+      "target_text": "",
+      "content": "\n- **Post-placement idle loops**: After a successful place or transform, do not repeat `look`, `help`, or other idle actions to 'confirm' success; update progress from the observation, continue the next sub-goal, or stop only when the goal is verified.",
+      "old_text": "",
+      "after_section": ""
+    }
+  ],
+  "changelog_entries": [
+    "Merged output-format, task-table, and Examine-in-Light edits: explicit clean/heat/cool syntax, heat-while-holding, and desklamp operational details.",
+    "Consolidated conflicting search-ordering and budget guidance into Principle 2: open/destination surfaces first, limited closed-container checks, checklist, reserved finish, and destination-drawer delivery-only rule.",
+    "Combined exact-name matching and wrong-object recovery into Principle 3, and holding-based transform syntax with anti-appliance-container rules into Principle 4.",
+    "Synthesized destination-early checks, direct delivery, no re-take at destination, and exact progress verification into Principles 5 and 6.",
+    "Added admissible/visible action and no-invalid-repeat guidance to Principle 8, a one-carry/per-location overhead principle, and a post-placement idle-loop common mistake."
+  ],
+  "batch_index": -1
+}

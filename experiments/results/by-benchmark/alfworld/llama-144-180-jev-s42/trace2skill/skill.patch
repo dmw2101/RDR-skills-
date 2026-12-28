@@ -1,0 +1,13 @@
+# SKILL.md (modify)
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -35,6 +35,9 @@
+ 7. **Avoid loops**: Never repeat the same action more than twice in a row. If stuck, move to a different unexplored location.
+ 8. **Only choose admissible actions**: Always pick an action from the admissible action list. Do not invent actions.
+ 
++
++8. **Heat objects**: If a task requires heating an object, place it in the microwave and close the door. Then, go to the microwave, open the door, and take out the object once it has been heated.
++
+ ## Common Mistakes to Avoid
+ 
+ - **Revisiting searched locations**: Keep track of which surfaces/containers have been checked; do not re-examine them.

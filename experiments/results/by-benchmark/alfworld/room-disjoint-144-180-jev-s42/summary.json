@@ -1,0 +1,60 @@
+{
+  "phase": "complete",
+  "train_size": 144,
+  "assigned_test_size": 180,
+  "mcrdr_version": 119,
+  "rules": 12,
+  "drafts": 29,
+  "merge_levels": [
+    6,
+    1
+  ],
+  "applied": 9,
+  "skipped": 1,
+  "learning": {
+    "mcrdr": {
+      "wins": 107,
+      "inspections": 37,
+      "inspection_status": {
+        "completed": 37
+      },
+      "eligible": 21,
+      "accepted": 12,
+      "seconds": 31072.472
+    },
+    "trace2skill": {
+      "wins": 89,
+      "inspections": 55,
+      "inspection_status": {
+        "completed": 54,
+        "budget_exhausted": 1
+      },
+      "eligible": 29,
+      "accepted": 0,
+      "seconds": 48104.335
+    }
+  },
+  "evaluation": {
+    "mcrdr": {
+      "won": 144,
+      "total": 180
+    },
+    "trace2skill": {
+      "won": 135,
+      "total": 180
+    },
+    "base": {
+      "won": 120,
+      "total": 180
+    }
+  },
+  "artifact_sha256": {
+    "trace2skill/final_patch.json": "546bd93243bfc28f307785f11fe8101d3f16ee139cf228e83002c4b8272090e1",
+    "trace2skill/SKILL.md": "d6365848bf207a31033d60e9b6ce978eda4b1b58f41d29b04fab17529ab887af",
+    "trace2skill/skill.patch": "f6154691764683a169a56654088afb09c2852653ad763b842e739f3c572aa257",
+    "mcrdr/guidance.json": "747a31a85350f2102a5eb889909dde257ebf4a387c113c6356ac71cf3fa36301",
+    "mcrdr/tree.json": "8397e6c026b917fbd1d83e129ce21172aaf202b2e8aa20b616aca8acece36e8d",
+    "mcrdr/learned-conditions.json": "d7a44c790138b2784a3634621bac23e4b099bd5b31e31b09c76992c81a42f253"
+  },
+  "full_tree_sha256": "8397e6c026b917fbd1d83e129ce21172aaf202b2e8aa20b616aca8acece36e8d"
+}

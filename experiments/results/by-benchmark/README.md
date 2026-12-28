@@ -9,6 +9,11 @@ Each score counts fully correct tasks over all assigned tasks, including unanswe
 | [VAREX](varex/final-150-learning-149-evaluation-s43/paired.csv) | 43 | 127/149 (85.2%) | 121/149 (81.2%) | 17 | 11 | 110 | 11 |
 | [SpreadsheetBench as submitted](spreadsheetbench/heldout-200-seed-42/paired.csv) | 42 | 52/200 (26.0%) | 63/200 (31.5%) | 22 | 33 | 30 | 115 |
 | [SpreadsheetBench after recalculation](spreadsheetbench/heldout-200-seed-42/summary.json) | 42 | 63/200 (31.5%) | 63/200 (31.5%) | 26 | 26 | 37 | 111 |
+| [ALFWorld Qwen](alfworld/room-disjoint-144-180-jev-s42/paired.csv) | 42 | 144/180 (80.0%) | 135/180 (75.0%) | 29 | 20 | 115 | 16 |
+
+## ALFWorld
+
+The [Qwen run](alfworld/room-disjoint-144-180-jev-s42/) used 144 learning games and 180 held-out games with disjoint rooms. Base won 120/180. The [Llama run](alfworld/llama-144-180-jev-s42/) completed learning only. Its 5/144 wins per arm are excluded from the evaluation table.
 
 ## VAREX
 

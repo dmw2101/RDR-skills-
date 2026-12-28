@@ -1,0 +1,52 @@
+[
+  {
+    "phase": "learn-mcrdr",
+    "epoch": 1798287250.0928283,
+    "local": "2026-12-26T17:44:10.092829"
+  },
+  {
+    "phase": "completed-worker-and-inspection-mcrdr",
+    "epoch": 1798318322.5644846,
+    "local": "2026-12-27T02:22:02.564486"
+  },
+  {
+    "phase": "learn-trace2skill",
+    "epoch": 1798318322.5646625,
+    "local": "2026-12-27T02:22:02.564662"
+  },
+  {
+    "phase": "completed-worker-and-inspection-trace2skill",
+    "epoch": 1798359571.6089206,
+    "local": "2026-12-27T13:49:31.608921"
+  },
+  {
+    "phase": "trace2skill-serial-patch-evolution",
+    "epoch": 1798359571.7863169,
+    "local": "2026-12-27T13:49:31.786317"
+  },
+  {
+    "phase": "learning-complete",
+    "epoch": 1798366426.8998206,
+    "local": "2026-12-27T15:43:46.899821"
+  },
+  {
+    "phase": "heldout-mcrdr",
+    "epoch": 1798366426.9075456,
+    "local": "2026-12-27T15:43:46.907546"
+  },
+  {
+    "phase": "heldout-trace2skill",
+    "epoch": 1798369942.1260731,
+    "local": "2026-12-27T16:42:22.126074"
+  },
+  {
+    "phase": "heldout-base",
+    "epoch": 1798374043.7628095,
+    "local": "2026-12-27T17:50:43.762811"
+  },
+  {
+    "phase": "complete",
+    "epoch": 1798379267.3073223,
+    "local": "2026-12-27T19:17:47.307324"
+  }
+]

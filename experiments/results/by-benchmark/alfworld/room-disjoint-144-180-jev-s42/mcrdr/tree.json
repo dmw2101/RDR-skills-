@@ -1,0 +1,3169 @@
+{
+  "schema_version": 2,
+  "revision": 115,
+  "max_selection_attempts": 3,
+  "root_id": 0,
+  "nodes": [
+    {
+      "id": 0,
+      "conditions": [],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_e01a145e76776e3d4aa5a785",
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_room_has_many_cabinets": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_44b4edf3191159ac45e39994",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_room_has_many_cabinets": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_c540ca5a0ce5aa06eac5fb1d",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_room_has_many_cabinets": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_c44c39063d502b774cac2262",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_933d4b233173e22a38cfb549",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_d4f6113306ae0fe3d0c1db92",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_f6bb4c45548b6d53ab1247d4",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_fcd3f6aa4f1b8df805aa6042",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_21d2b14cf61a8b9c50e97d39",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_8eae61706b2d038734adf545",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_fb9b167b9b0d1503b551ca65",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_63e776f6114ea73d1a14a87f",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_45a2fec11d5c3b8389604016",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_e1c5d4d1c35b57455f5cc5d4",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_642fd65abee514b9d21f9bda"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_83f7d235c0bfe28a43808d75"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_4a4433df8697f2753b536b60"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_d8e2bc9eb103096123ee969b"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_de7e6d6ace93d5d4ed3bbfb3"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_b8569baafd2d6017a2f20df5"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_aecd3eabed458f7814d347e8"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_f70801fe105a1c450fd6e4d1"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_cb4d74566213112407f21d8c"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_bd23621c52ef0d0d979512cd"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_2a169defedb609a70cd155df"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_e139bf7d3effbd878ec29efc"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_39e39ca35c635d82a7bd6cd3"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_ff6838223299f98553ef68e1"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_20a04a631d33a3a10a64fdd4"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_4bf60df120e937f9fdd84570"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_9cb6af908a297f7711740e77"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_30a498a5ef16b88265b2ba63"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_ee1d0c61578a218c53676125"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_6802456ee41c9e899b06e7e2"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_6122596fbc0d4c6635e9de51"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_3d3a168c2713e19b22cdf456"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_eb357bb81930896083cbc9cf"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_4bfd859cc4b424975390bb45"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_00aba44c04dd083d67886553"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_e1c5d4d1c35b57455f5cc5d4"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_1944007da4c04bbd66159533"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_68c910510d7af089ba1f9a58"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_eabaf67e99b70661753961b7"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_6e7ada1cf8bc51df3da852a9"
+        }
+      ],
+      "children": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "id": 1,
+      "conditions": [
+        {
+          "field": "lf_goal_object_is_cup_or_mug",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_00c65f1394a86bd3"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "task_type": [
+            "cool_place"
+          ],
+          "lf_goal_object_is_cup_or_mug": "true",
+          "_context": "ctx_fe2012b973947c97de358a62",
+          "lf_room_has_many_cabinets": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_room_has_many_cabinets": "true",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_281483a7ed698b23689458ff",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_room_has_many_cabinets": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_b81ed88a4360cbf61d6952d0",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_348ef901fb0792de6125f98e",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "lf_room_has_15_or_more_cabinets": "true",
+          "_context": "ctx_a7fdfd3e4279da58bf7bd90c",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_e909b3e6a3c8f451d0970210",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_5d125f214538aab54daa9afd",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_c385e8034a81441062cfe91b"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_1959237dc1abdd54cd17a086"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_aa3eb45d4e12446d55d9425c"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_9e73632e5a85a9f17245a4d2"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_a80014fe37a2df736228e85f"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_57d044908645d19b8ab313bb"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_5296c3f404c93cb22c55a7c8"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 2,
+      "conditions": [
+        {
+          "field": "lf_room_has_many_cabinets",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_c84ffcafd690ffa2"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "lf_room_has_many_cabinets": "true",
+          "_context": "ctx_f260a418f0c17c6e81aaae41",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_room_has_many_cabinets": "true",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_281483a7ed698b23689458ff",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_room_has_many_cabinets": "true",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_ecf96d961f897c7fda8918c4",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_room_has_many_cabinets": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_b81ed88a4360cbf61d6952d0",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_d082284e660cc79feae2b140",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_b66f0c8372479052427d05a1",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "lf_room_has_15_or_more_cabinets": "true",
+          "_context": "ctx_a7fdfd3e4279da58bf7bd90c",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_cffa2af629f76aa911ad413f",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_0b770170f7e8f08feef13934",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_bb5e55520bf0826d43134c7f",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_5d125f214538aab54daa9afd",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_3fff1e9cbc99cc04ab0ce715",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [],
+          "_context": "ctx_f6c8a51e4a15406991f3040d",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_deab4e5b7e12d062af154adc",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_c32747d46b2ca8589625f2f5",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_9fafeab4d096d56c2d8bc5b9"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_958342ecdbce7d7da6a518e1"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_d082284e660cc79feae2b140"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_1959237dc1abdd54cd17a086"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_f260a418f0c17c6e81aaae41"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_aa3eb45d4e12446d55d9425c"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_85f942140e37352cb861d6ac"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_ed79fd61ef01cb11d27604e0"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_663492a4f6b99e690aa410e6"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_f334da78b52952bed8d7b073"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_b2575351869947c8ec63ea97"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_40bcbd544f9f98523536b787"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_c160fcdb1c3111b2d227a908"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_a80014fe37a2df736228e85f"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_a34c239609d7d4898ab50dc0"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_d80af79ccf6e0d472d9af13b"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_961856fab51a28196afc2f38"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_46819ac03e9e275f3534c700"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_de82f205bbb6d4be2041b0f4"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_d448a9b6312312c9ca84a6ef"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 3,
+      "conditions": [
+        {
+          "field": "lf_task_find_two_and_put_them_in",
+          "op": "eq",
+          "value": "true"
+        },
+        {
+          "field": "lf_room_has_many_drawers",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_a139172ecf4a1e9e"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_room_has_many_cabinets": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_room_has_many_drawers": "true",
+          "_context": "ctx_69a00c530e29e441d27d279f",
+          "lf_goal_object_is_pot": "false",
+          "lf_task_is_cool_and_place": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_7286c31a73c8bffd6f2e1361"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 4,
+      "conditions": [
+        {
+          "field": "lf_goal_object_is_pot",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_5c68b5c0332f48bd"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "task_type": [
+            "cool_place"
+          ],
+          "lf_goal_object_is_pot": "true",
+          "_context": "ctx_db94281132bb498097d1ac53",
+          "lf_task_is_cool_and_place": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_01b154dc079231ff2e8002f5",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_2950745420c09b7655733a12"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 5,
+      "conditions": [
+        {
+          "field": "lf_task_is_cool_and_place",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_81996061b0a0ac9d"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "task_type": [
+            "cool_place"
+          ],
+          "lf_task_is_cool_and_place": "true",
+          "_context": "ctx_f75b14a09fb8c7ac36a6b5b5",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_20d2a589e6f3cca76f2b946c",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_01b154dc079231ff2e8002f5",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_e909b3e6a3c8f451d0970210",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_e88aab37a1850b415ef2decd",
+          "lf_goal_object_is_pan": "false"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_c385e8034a81441062cfe91b"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_958342ecdbce7d7da6a518e1"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_1959237dc1abdd54cd17a086"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_99f7b0e2b4500d9b257769e9"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "true",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_2950745420c09b7655733a12"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_663492a4f6b99e690aa410e6"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_3f82369120e80a6415b727e9"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_f334da78b52952bed8d7b073"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_c160fcdb1c3111b2d227a908"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_060e0f9569f8333e21fc4159"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_57d044908645d19b8ab313bb"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_5296c3f404c93cb22c55a7c8"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_e6d52821fd95d3531cef50f2"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_de82f205bbb6d4be2041b0f4"
+        }
+      ],
+      "children": [
+        10
+      ]
+    },
+    {
+      "id": 6,
+      "conditions": [
+        {
+          "field": "lf_room_has_many_cabinets",
+          "op": "eq",
+          "value": "true"
+        },
+        {
+          "field": "lf_room_has_15_or_more_cabinets",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "learned_14497a34f0593ac5"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "lf_room_has_15_or_more_cabinets": "true",
+          "_context": "ctx_a7fdfd3e4279da58bf7bd90c",
+          "lf_task_heat_food_item": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_cffa2af629f76aa911ad413f",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_0b770170f7e8f08feef13934",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_3fff1e9cbc99cc04ab0ce715",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_deab4e5b7e12d062af154adc",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_c32747d46b2ca8589625f2f5",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_958342ecdbce7d7da6a518e1"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_1959237dc1abdd54cd17a086"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_f260a418f0c17c6e81aaae41"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_aa3eb45d4e12446d55d9425c"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_85f942140e37352cb861d6ac"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_ed79fd61ef01cb11d27604e0"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_663492a4f6b99e690aa410e6"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "_context": "ctx_f334da78b52952bed8d7b073"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_b2575351869947c8ec63ea97"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "true",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_a80014fe37a2df736228e85f"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_a34c239609d7d4898ab50dc0"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_d80af79ccf6e0d472d9af13b"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_961856fab51a28196afc2f38"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 7,
+      "conditions": [
+        {
+          "field": "lf_task_heat_food_item",
+          "op": "eq",
+          "value": "true"
+        },
+        {
+          "field": "lf_task_is_cool_and_place",
+          "op": "eq",
+          "value": "false"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_a18c938d965ad3d7"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "lf_task_heat_food_item": "true",
+          "_context": "ctx_9c99059d416a34085c581fba",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_b63eae8f87690dc27f5ea225",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_63c5a947fb587f6bc4e68f29"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_9d5313cbe35e9a5fdffbd61c"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_9fafeab4d096d56c2d8bc5b9"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_b2575351869947c8ec63ea97"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "true",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "heat_place"
+          ],
+          "_context": "ctx_65f0d72f7c54a5bb22808cb3"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 8,
+      "conditions": [
+        {
+          "field": "lf_task_examine_under_desklamp",
+          "op": "eq",
+          "value": "true"
+        },
+        {
+          "field": "lf_task_is_cool_and_place",
+          "op": "eq",
+          "value": "false"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_c4af4b13d9fea450"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [],
+          "lf_task_examine_under_desklamp": "true",
+          "_context": "ctx_9aa972e22307233e894667f0",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [],
+          "_context": "ctx_f6c8a51e4a15406991f3040d",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [],
+          "_context": "ctx_04dc317458f6458ea564b7c4"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [],
+          "_context": "ctx_c8d7511482a1a6d092a52401"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [],
+          "_context": "ctx_9026ecdec792c59c068586d3"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "true",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [],
+          "_context": "ctx_68954a37ad6c75af8f03b47a"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 9,
+      "conditions": [
+        {
+          "field": "lf_task_clean_and_place_multi_instance_destination",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_c0af9769a983cf56"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "_context": "ctx_789df133a22c1851e9b07309",
+          "lf_goal_object_is_pan": "unknown"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_85f942140e37352cb861d6ac"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_ed79fd61ef01cb11d27604e0"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_9a41528b4da5b97806b59e70"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_d80af79ccf6e0d472d9af13b"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "true",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_8055f897b310310f63071ff7"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_46819ac03e9e275f3534c700"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "true",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "clean_place"
+          ],
+          "_context": "ctx_d448a9b6312312c9ca84a6ef"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 10,
+      "conditions": [
+        {
+          "field": "lf_task_is_cool_and_place",
+          "op": "eq",
+          "value": "true"
+        },
+        {
+          "field": "lf_goal_object_is_pan",
+          "op": "eq",
+          "value": "true"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_2288fded9f0c2d21"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "false",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "true",
+          "task_type": [
+            "cool_place"
+          ],
+          "lf_goal_object_is_pan": "true",
+          "_context": "ctx_575772aef18d91053b2752c9"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 11,
+      "conditions": [
+        {
+          "field": "lf_task_find_two_and_put_them_in",
+          "op": "eq",
+          "value": "true"
+        },
+        {
+          "field": "lf_room_has_many_drawers",
+          "op": "eq",
+          "value": "false"
+        },
+        {
+          "field": "lf_room_has_many_cabinets",
+          "op": "eq",
+          "value": "false"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1",
+          "learned_581268332f65bc57"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_e01a145e76776e3d4aa5a785"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_984297d6deadff11730aaea0"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_3d3bd16d6396f1a56e15d3ef"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": 12,
+      "conditions": [
+        {
+          "field": "lf_task_find_two_and_put_them_in",
+          "op": "eq",
+          "value": "true"
+        },
+        {
+          "field": "lf_room_has_many_drawers",
+          "op": "eq",
+          "value": "false"
+        }
+      ],
+      "conclusion": {
+        "fragments": [
+          "learned_6baa0dfdfeb5572c"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "true",
+          "lf_room_has_many_cabinets": "true",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_a34c239609d7d4898ab50dc0"
+        },
+        {
+          "lf_goal_object_is_cup_or_mug": "false",
+          "lf_goal_object_is_pan": "false",
+          "lf_goal_object_is_pot": "false",
+          "lf_room_has_15_or_more_cabinets": "false",
+          "lf_room_has_many_cabinets": "false",
+          "lf_room_has_many_drawers": "false",
+          "lf_task_clean_and_place_multi_instance_destination": "false",
+          "lf_task_examine_under_desklamp": "false",
+          "lf_task_find_two_and_put_them_in": "true",
+          "lf_task_heat_food_item": "false",
+          "lf_task_is_cool_and_place": "false",
+          "task_type": [
+            "pick_two_place"
+          ],
+          "_context": "ctx_3d3bd16d6396f1a56e15d3ef"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

@@ -7,3 +7,7 @@ SpreadsheetBench,mcrdr,learning_total,258683,no
 SpreadsheetBench,trace2skill,learning_total_with_merge_recovery,270054,no
 SpreadsheetBench,trace2skill,initial_attempt_to_fallback,259594,no
 SpreadsheetBench,trace2skill,merge_recovery_only,10460,no
+ALFWorld-Qwen,mcrdr,learning_total,31072.472,no
+ALFWorld-Qwen,trace2skill,learning_total,48104.335,no
+ALFWorld-Llama,mcrdr,learning_total,18560.843,no
+ALFWorld-Llama,trace2skill,learning_total,19810.099,no

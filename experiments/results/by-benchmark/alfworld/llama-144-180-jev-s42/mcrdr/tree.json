@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "revision": 5,
+  "max_selection_attempts": 3,
+  "root_id": 0,
+  "nodes": [
+    {
+      "id": 0,
+      "conditions": [],
+      "conclusion": {
+        "fragments": [
+          "frag_04698c56e0d6ecbd",
+          "frag_f363140ead0d0ec5",
+          "frag_9533b3bb4a2527d0",
+          "frag_05f976bcffc388ad",
+          "frag_b0c6fabcc4840ce7",
+          "frag_49ad5ac8cb3cfd7f",
+          "frag_aa0ed87e75aa77af",
+          "frag_cb6ae4c9d6a0f130",
+          "frag_d9e47edae2290bfe",
+          "frag_7ec9ada24e5d87f1"
+        ]
+      },
+      "stopping": false,
+      "evidence": [
+        {
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_f70801fe105a1c450fd6e4d1"
+        },
+        {
+          "task_type": [],
+          "_context": "ctx_9026ecdec792c59c068586d3"
+        },
+        {
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_4bfd859cc4b424975390bb45"
+        },
+        {
+          "task_type": [
+            "examine_in_light"
+          ],
+          "_context": "ctx_00aba44c04dd083d67886553"
+        },
+        {
+          "task_type": [
+            "pick_place"
+          ],
+          "_context": "ctx_6e7ada1cf8bc51df3da852a9"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

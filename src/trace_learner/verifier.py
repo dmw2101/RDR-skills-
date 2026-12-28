@@ -39,6 +39,8 @@ MAX_NUDGES = 2  # Decision I8: answers without a tool call that are asked again 
 
 
 def verifier_prompt(benchmark):
+    if benchmark.startswith("ALFWorld "):
+        return files("trace_learner").joinpath("prompts/alfworld.md").read_text(encoding="utf-8")
     return files("trace_learner").joinpath("prompts/verifier.md").read_text(encoding="utf-8").replace(
         "{benchmark}", benchmark)
 

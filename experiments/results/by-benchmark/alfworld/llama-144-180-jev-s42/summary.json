@@ -1,0 +1,48 @@
+{
+  "phase": "stopped-error",
+  "train_size": 144,
+  "assigned_test_size": 180,
+  "mcrdr_version": 5,
+  "rules": 0,
+  "drafts": 1,
+  "merge_levels": [],
+  "applied": 1,
+  "skipped": 0,
+  "learning": {
+    "mcrdr": {
+      "wins": 5,
+      "inspections": 140,
+      "inspection_status": {
+        "failed": 65,
+        "budget_exhausted": 53,
+        "completed": 22
+      },
+      "eligible": 2,
+      "accepted": 0,
+      "seconds": 18560.843
+    },
+    "trace2skill": {
+      "wins": 5,
+      "inspections": 139,
+      "inspection_status": {
+        "failed": 68,
+        "budget_exhausted": 47,
+        "completed": 24
+      },
+      "eligible": 1,
+      "accepted": 0,
+      "seconds": 19810.099
+    }
+  },
+  "evaluation": {},
+  "stop_reason": "Runner referenced cfg before assignment in the pre-evaluation ID check. Zero held-out games started.",
+  "artifact_sha256": {
+    "trace2skill/final_patch.json": "635a206761ca7c049ff68101f0b05e12c268f22727559a899e0682ab315c6155",
+    "trace2skill/SKILL.md": "ce8632a761f965f79fe818b5d5168c5c87e811f20cede0780915270347824e45",
+    "trace2skill/skill.patch": "86c756035e5c5acf913e06f0f6ee39fabb6df73015d6b2871a1c5191ed00be77",
+    "mcrdr/guidance.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "mcrdr/tree.json": "4df35a32354d61ebd6d5458a18ade3d6f9033beca9c29e57fe33022b3183450a",
+    "mcrdr/learned-conditions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "full_tree_sha256": "4df35a32354d61ebd6d5458a18ade3d6f9033beca9c29e57fe33022b3183450a"
+}

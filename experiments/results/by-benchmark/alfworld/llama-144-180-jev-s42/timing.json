@@ -1,0 +1,37 @@
+[
+  {
+    "phase": "learn-mcrdr",
+    "epoch": 1798398254.8520684,
+    "local": "2026-12-28T00:34:14.852069"
+  },
+  {
+    "phase": "completed-worker-and-inspection-mcrdr",
+    "epoch": 1798416815.694674,
+    "local": "2026-12-28T05:43:35.694675"
+  },
+  {
+    "phase": "learn-trace2skill",
+    "epoch": 1798416815.6947763,
+    "local": "2026-12-28T05:43:35.694776"
+  },
+  {
+    "phase": "completed-worker-and-inspection-trace2skill",
+    "epoch": 1798436615.7045465,
+    "local": "2026-12-28T11:13:35.704547"
+  },
+  {
+    "phase": "trace2skill-serial-patch-evolution",
+    "epoch": 1798436616.3909726,
+    "local": "2026-12-28T11:13:36.390973"
+  },
+  {
+    "phase": "learning-complete",
+    "epoch": 1798436625.79411,
+    "local": "2026-12-28T11:13:45.794110"
+  },
+  {
+    "phase": "stopped-error",
+    "epoch": 1798436625.7991805,
+    "local": "2026-12-28T11:13:45.799181"
+  }
+]

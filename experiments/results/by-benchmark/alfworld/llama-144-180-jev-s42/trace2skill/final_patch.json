@@ -1,0 +1,18 @@
+{
+  "reasoning": "The agent failed to heat the potato in the microwave because the skill did not provide guidance on how to do so. To prevent this failure, we need to add explicit instructions on how to heat the potato in the microwave, specifically mentioning the use of the microwave and closing the door.",
+  "edits": [
+    {
+      "file": "SKILL.md",
+      "op": "append_to_section",
+      "target_section": "# General Principles",
+      "target_text": "",
+      "content": "\n8. **Heat objects**: If a task requires heating an object, place it in the microwave and close the door. Then, go to the microwave, open the door, and take out the object once it has been heated.",
+      "old_text": "",
+      "after_section": ""
+    }
+  ],
+  "changelog_entries": [
+    "Added specific guidance on heating objects in the microwave to prevent agent failure."
+  ],
+  "batch_index": 1
+}
