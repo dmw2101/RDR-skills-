@@ -1,12 +1,15 @@
-# Benchmark results
+# Benchmark results (detailed archive)
+
+**For the current three-seed results, start at [results/](../../../results/README.md).** This folder keeps settings, learning logs and earlier single-seed runs.
 
 [All final metrics](summary.csv) · [Timing breakdown](timings.csv) · [Scorer and artifact versions](versions.json)
 
-Each score counts fully correct tasks over all assigned tasks, including unanswered attempts. Each benchmark uses one evaluation seed. These are our local adaptations of the methods. The two SpreadsheetBench rows use the same model outputs.
+Each score counts fully correct tasks over all assigned tasks, including unanswered attempts. Each row below is one evaluation seed. These are our local adaptations of the methods. The two SpreadsheetBench rows use the same model outputs.
 
 | Evaluation | Seed | MCRDR | Trace2Skill | MCRDR only | Trace2Skill only | Both | Neither |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [VAREX](varex/final-150-learning-149-evaluation-s43/paired.csv) | 43 | 127/149 (85.2%) | 121/149 (81.2%) | 17 | 11 | 110 | 11 |
+| [VAREX, first Trace2Skill run (superseded: its merge failed)](varex/final-150-learning-149-evaluation-s43/paired.csv) | 43 | 127/149 (85.2%) | 121/149 (81.2%) | 17 | 11 | 110 | 11 |
+| [VAREX, Trace2Skill rerun](../../../results/varex/README.md) | 43 | 127/149 (85.2%) | 127/149 (85.2%) | 11 | 11 | 116 | 11 |
 | [SpreadsheetBench as submitted](spreadsheetbench/heldout-200-seed-42/paired.csv) | 42 | 52/200 (26.0%) | 63/200 (31.5%) | 22 | 33 | 30 | 115 |
 | [SpreadsheetBench after recalculation](spreadsheetbench/heldout-200-seed-42/summary.json) | 42 | 63/200 (31.5%) | 63/200 (31.5%) | 26 | 26 | 37 | 111 |
 | [ALFWorld Qwen](alfworld/room-disjoint-144-180-jev-s42/paired.csv) | 42 | 144/180 (80.0%) | 135/180 (75.0%) | 29 | 20 | 115 | 16 |
@@ -16,6 +19,8 @@ Each score counts fully correct tasks over all assigned tasks, including unanswe
 The [Qwen run](alfworld/room-disjoint-144-180-jev-s42/) used 144 learning games and 180 held-out games with disjoint rooms. Base won 120/180. The [Llama run](alfworld/llama-144-180-jev-s42/) completed learning only. Its 5/144 wins per arm are excluded from the evaluation table.
 
 ## VAREX
+
+This section describes the first Trace2Skill run, which scored 121 and has been superseded. The [current results](../../../results/varex/README.md) use the rerun, which scored 127 on the same seed.
 
 The 149 evaluation documents are disjoint from the 150 learning documents. They include 30 dev documents (25 MCRDR passes, 20 Trace2Skill passes) and 119 others (102 and 101). Normalized field exact match on the full evaluation set was 96.73% and 92.93%, respectively. Paired rows show each document's matched fields and total fields. Trace2Skill used the first surviving patch after its final merge failed. The comparison therefore covers that fallback artifact.
 

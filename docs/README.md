@@ -1,6 +1,6 @@
 # Documentation
 
-**Start here:** the [repository README](../README.md) for what the project is and where things live.
+**Start here:** the [repository README](../README.md) for what the project is and where things live. Benchmark results are in [results/](../results/README.md).
 
 ## How it works
 
