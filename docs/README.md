@@ -11,6 +11,7 @@
 | [pipeline-overview.md](pipeline-overview.md) | One page, with diagrams: what the worker, judge, inspector and checker each receive, and how the harness connects them |
 | [verifier-learning.md](verifier-learning.md) | Learning from failed traces: verifier, merged proposals, new MCRDR rules, validation |
 | [learning-design-decisions.md](learning-design-decisions.md) | Every design decision about the inspector, judge and checker, with the config switch for each ablation |
+| [open-issues.md](open-issues.md) | Known bugs, proposed improvements and undecided questions |
 
 ## How to run it
 
